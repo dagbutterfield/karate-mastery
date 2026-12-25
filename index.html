@@ -380,6 +380,79 @@ body button.kmSpeaker:focus-visible{outline:3px solid #236098;outline-offset:2px
 .kmSoundStatus{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#242827;color:white;font-size:15px;line-height:1.45;padding:13px 18px;border-radius:12px;width:min(410px,92vw);box-shadow:0 4px 20px #0003;pointer-events:none;z-index:9999}
 #oath .dkJp .dkActions button.kmSpeaker{margin:0}
 .dkSpoken{display:flex;align-items:center;gap:3px;justify-content:space-between}
+
+/* v42 · Hold tekst og baggrund sammen, også i iOS' egne formularfelter. */
+:root{--field-bg:var(--surface);--field-border:#898d89}
+#oath .dkSelect select,#oath .spFields select,#oath .spEdit select,
+#oath .spEdit input,#oath .dkCard input:not([type=checkbox]),#oath #dkInput{
+ background-color:var(--field-bg);color:var(--ink);border-color:var(--field-border)
+}
+select,textarea,input:not([type=checkbox]):not([type=radio]),select option{
+ -webkit-text-fill-color:currentColor
+}
+select option{background-color:var(--field-bg);color:var(--ink)}
+textarea::placeholder,input::placeholder{color:var(--sub);opacity:1;-webkit-text-fill-color:currentColor}
+button:disabled:not(.option):not(.dkRight):not(.dkWrong),#oath .dkCard .dkChoices button:disabled:not(.dkRight):not(.dkWrong){
+ opacity:1;background-color:#eeefec;color:#565d58;border-color:#c5c8c3;-webkit-text-fill-color:currentColor
+}
+input:disabled,textarea:disabled,select:disabled,.option:disabled{opacity:1;-webkit-text-fill-color:currentColor}
+.kmOn b{background:#a83c17}
+.djAward>span{color:#626761}
+#dojo .djPaper small{color:#615842}
+@media (prefers-color-scheme:dark){
+ :root{
+  --sub:#c0c6c1;--muted:var(--sub);--green:#97e3b2;--red:#b83832;
+  --field-bg:#191e1c;--field-border:#79857e;--highlight:#ffac9f;--raised:#313835;
+  --warm:#352d28;--gold:#ffce90;--warm-ink:#fff5e3
+ }
+ #dojo{--accent:var(--highlight)}
+ .dkHeader small,.dkTeaser small,#oath .dkMeaning,.dkParts strong,.dkExample strong,
+ .spRole.spYou,.spYour small,.dkVerse strong,.dkPhrase strong,.dkOsu,
+ #duels .duelRanks .rankMonth,#duels .duelJump,.result-score{color:var(--highlight)}
+ .spRole,.dkKana,.technique-label{color:var(--sub)}
+ a:not(.kmSpeaker){color:#a7d8ff}
+ /* Forskellige farvepar til faner, nuværende valg og markerede linjer. */
+ #oathTabs{background:var(--raised);border:1px solid #49534d}
+ #oathTabs .dkTab{background:transparent;color:var(--ink)}
+ #oathTabs .dkTab[aria-pressed=true],.dkSub .dkTab[aria-pressed=true],.dkTopics button[aria-pressed=true],
+ .dkNum[aria-current]{background:var(--highlight);color:#321a16;border-color:var(--highlight)}
+ .dkSub .dkTab,.dkNum{background:var(--surface);color:var(--ink);border-color:#657269}
+ .dkNum.dkKnown:not([aria-current]){background:#203f30;color:var(--green);border-color:#64af80}
+ #oath button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:#a5d6ff}
+ select,input,textarea,.review-form textarea,#quizFeedbackDialog textarea{
+  color:var(--ink);background-color:var(--field-bg);border-color:var(--field-border)
+ }
+ .secondary,.option{border-color:#657269}
+ button:disabled:not(.option):not(.dkRight):not(.dkWrong),
+ #dojo .djGame:not(.daily):not(.study) button:disabled,
+ #oath .dkCard .dkChoices button:disabled:not(.dkRight):not(.dkWrong){
+  background:#303632;color:#c5cbc6;border-color:#515d55
+ }
+ .dkPaper,.dkCard .dkPhrase,.dkExample,.spStep.spYour,.dkTeaser,.kmStreak,.kmReward{
+  background:var(--warm);color:var(--warm-ink);border-color:#735848
+ }
+ .dkPaper,.dkCard .dkPhrase,.dkExample,.spStep.spYour{border-color:#bc7e67}
+ .dkVerse,.dkPhrase{color:var(--warm-ink);border-color:#685145}
+ .dkVerse:before{color:var(--warm-ink);background:#634338}
+ .dkFoot,.kmStreak small,.kmReward small,#dojo .kmStreak small,#dojo .kmReward small,.kmDay{color:#e6d6c5}
+ .dkDiff,.dkParts>div,.spStep,.spEdit,#oath .dkPlaced{background:var(--raised);color:var(--ink)}
+ #oath .dkCard mark{color:#422300;background:#ffdc98}
+ .djHome,.djIntro{background:var(--surface);color:var(--ink)}
+ .kmCaption,.kmDay.kmNow,.kmNext{color:var(--gold)}
+ .kmDay b,.kmNext b{color:#ffdfb4;background:#574130}
+ .kmNow b{outline-color:#ffa577}
+ .kmOn b{background:#a83c17;color:#fff}
+ .kmSafe .kmGoal{color:var(--green)}
+ .kmUrgent .kmGoal{color:#ffafa2}
+ .kmCelebrate{background:#453623}
+ .djIntro .kmStreak{border-bottom-color:#735848}
+ .option.good,#oath .dkRight{background:#1b3d2c;color:#b1f1c8;border-color:#6bbc8c}
+ .option.bad,#oath .dkWrong{background:#462826;color:#ffc1b7;border-color:#dc8177}
+ .option.good .key,.option.bad .key{color:inherit;background:#141817}
+ .option-translation,.option-copy .word-parts{opacity:1}
+ #duels .rankMy{background:#422b28;color:#ffc3b5}
+ #dojo .djGame:not(.daily):not(.study) button:not(:disabled){background:#444e49}
+}
 </style>
 </head>
 <body>
