@@ -3,7 +3,11 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#161819"><meta name="apple-mobile-web-app-capable" content="yes">
-<title>Karate Mastery</title><meta name="application-version" content="51">
+<link rel="apple-touch-icon" type="image/png" sizes="180x180" href="./icon-180.png">
+<link rel="apple-touch-icon" type="image/png" sizes="167x167" href="./icon-167.png">
+<link rel="apple-touch-icon" type="image/png" sizes="152x152" href="./icon-152.png">
+<link rel="icon" type="image/png" sizes="48x48" href="./icon-48.png">
+<title>Karate Mastery</title><meta name="application-version" content="52">
 <style>
 :root{color-scheme:light;--bg:#f4f3ef;--surface:#fff;--ink:#202123;--sub:#666966;--line:#e4e3de;--red:#b83832;--green:#24744d;--dark:#202323}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.5}button,input,select{border-radius:8px}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ca7169;outline-offset:3px}button{border:0}.wrap{max-width:1120px;margin:auto;padding:0 24px}header{background:#1b1e1e;color:white;border-bottom:4px solid var(--red)}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 0}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:-.4px;font-size:19px}.mark{width:37px;height:37px;display:grid;place-items:center;background:var(--red);font-family:serif;font-size:21px;border-radius:4px;line-height:1}.brand small{display:block;color:#a7aaa7;font-size:10px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase}.top-actions{display:flex;align-items:center;gap:9px}.top .secondary{color:white;background:#323737;border:1px solid #515554;padding:8px 13px}.nav{display:flex;gap:26px;overflow:auto}.nav button{background:transparent;color:#aaaead;padding:11px 1px 13px;border-radius:0;font-size:14px;white-space:nowrap;border-bottom:3px solid transparent}.nav .active{color:white;border-color:#e96e64;font-weight:700}
@@ -657,6 +661,39 @@ input:disabled,textarea:disabled,select:disabled,.option:disabled{opacity:1;-web
  #kataLab .ktStack .ktOptions{gap:7px}
 }
 
+</style>
+<style>
+.kmMenu,.kmLine,.kmHead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.kmMenu{margin-bottom:16px;scroll-margin-top:100px}
+.kmMenu .kmCopy{margin-left:auto}
+.kmCopy{max-width:100%;display:grid;gap:4px}
+.kmCopy small:empty{display:none!important}
+.kmCopy input,.kmCard input{width:100%;min-width:0;font:inherit;border:1px solid #ccc9bf;border-radius:10px;padding:12px}
+#dojo .kmPill{background:#fff;border:1px solid #d5d5cd;border-radius:12px;color:#303936;font-size:14px;padding:9px 13px;font-weight:720}
+#dojo .kmPill:hover{border-color:#ad392d}
+#dojo .kmPill[aria-pressed=true]{background:#26332e;color:white;border-color:#26332e}
+#dojo .kmLine .kmPill[aria-pressed=true]{background:#fce5d2;border-color:#f1c392;color:#772d17}
+.kmHead,.kmLine{justify-content:space-between}
+.kmHead{background:#21332d;padding:20px;border-radius:16px;color:#fff}
+#dojo .kmHead h2{color:white;margin:4px 0 0}
+#dojo .kmHead .djTag{color:#dcd3b1}
+.kmHead .djActions{min-width:0}
+.kmHead details{max-width:100%;width:fit-content}
+.kmHead details[open]{width:100%}
+.kmHead summary{cursor:pointer;padding:12px;color:#202b28;background:#fff;border-radius:10px;font-weight:750}
+.kmHead details[open] summary{margin-bottom:10px}
+#dojo .kmHead .kmCard{color:var(--ink);width:100%}
+#dojo .kmHead .kmCard h2,#dojo .kmHead .kmCard .djTag{color:var(--ink)}
+.kmNotice{padding:10px 14px;background:#fff4cd;border-radius:12px}
+.kmBody,.kmGrid,#dojo .kmCard{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:14px;min-width:0;overflow-wrap:anywhere}
+.kmGrid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:start}
+#dojo .kmCard h2,#dojo .kmCard p{margin:0}
+.kmLine{padding:12px 0;border-top:1px solid var(--line)}
+#dojo .kmPlayer{padding:4px 0;background:none;color:#a93228;text-align:left;border:none;text-decoration:underline;text-underline-offset:4px;font-weight:780;overflow-wrap:anywhere}
+.kmMetrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;padding:18px 4px;background:#f3f5ef;border-radius:12px}
+.kmMetrics strong{font-size:23px}
+.kmMission progress{display:block;width:100%;height:14px;accent-color:#287154;margin-top:6px}
+@media(max-width:720px){.kmGrid{grid-template-columns:minmax(0,1fr)}.kmMenu{display:grid;grid-template-columns:1fr 1fr}.kmMenu .kmCopy{grid-column:1/-1;width:100%}.kmHead{padding:15px}#dojo .kmCard{padding:16px}.kmLine>div:first-child{flex:1;min-width:110px}.kmHead .djActions,.kmHead details{width:100%}.kmHead details{flex:1;min-width:150px}.kmHead details[open]{flex-basis:100%}}
 </style>
 </head>
 <body>
@@ -1850,6 +1887,17 @@ const dojoKun=(()=>{
  return {stop,speaker,listenPrompt,command:findCommand,commandAt:i=>commands[i],lookup:(id,prompt)=>bank.find(q=>q.term===Number(id)&&q.jp===prompt)||bank.find(q=>q.term===Number(id)),verse:n=>lines[n],footnote:foot,refreshScore(){if(page==='oath'&&mode===10&&body.querySelector('.mastery-row'))gradePanel()},openLead,extraLink,masteryRows,knowledgeIndex,articles,openMode(n){nextMode=n;changePage("oath")},navigate(to){stop();if(to==='oath')open();else body.replaceChildren()},session(){stop();if(account!==key()){account=null;draft='';known=[];if(page==='oath'){nextMode=mode;open()}}}};
 })();
 $('dkOpen').onclick=()=>changePage('oath');$('dkLead').onclick=dojoKun.openLead;$('dkGrade').onclick=()=>dojoKun.openMode(10);
+const kmSite='https://dagbutterfield.github.io/karate-mastery/';
+let clubInvite=(location.hash.match(/^#dojo=([a-f0-9]{16})$/i)||[])[1]?.toUpperCase()||'';
+function copyLink(code=''){
+ const wrap=el('div',undefined,'kmCopy'),msg=el('small');msg.setAttribute('role','status');
+ const url=kmSite+(code&&code!=='OPEN'?'#dojo='+code:'');
+ const b=reviewActionButton(url===kmSite?'Kopiér invitationslink':'Kopiér klubinvitation',async()=>{
+  try{await navigator.clipboard.writeText(url);msg.textContent='Kopieret ✓ Klar til sms.'}
+  catch{const input=el('input');input.readOnly=true;input.value=url;input.setAttribute('aria-label','Invitationslink');msg.replaceChildren('Markér og kopiér linket',input);input.focus();input.select()}
+ });
+ wrap.append(b,msg);return wrap;
+}
 const dojo=(()=>{
  const belts=['Hvidt','Orange','Orange','Blåt','Blåt','Gult','Gult','Grønt','Grønt','Brunt','Brunt','Sort'];
  const colors=['#fffef7','#e68428','#e68428','#3974ae','#3974ae','#f3c542','#f3c542','#478355','#478355','#925738','#925738','#161b1f'];
@@ -1931,7 +1979,7 @@ const dojo=(()=>{
   ++ticket;clearInterval(timer);loading=false;state=null;q=null;notice.hidden=true;root.replaceChildren();
  }
  function navigate(to){reset();clearStreak();if(to==='home')loadStreak();if(to!=='auth')nextLogin=false;if(to!=='dojo')return;
-  if(!user){root.append(box('panel djGate',tag('Min dojo'),el('h1','Fra hvidt til sort bælte'),note('Træn dit pensum, saml medaljer og gør dig fortjent til din næste virtuelle graduering. Log ind for at gemme dine træningsdage og spille dagens quiz.'),btn('Log ind eller opret konto',()=>{nextLogin=true;changePage('auth')},'primary')));return}
+  if(!user){root.append(box('panel djGate',tag(clubInvite?'Klubinvitation · Log ind for at deltage':'Min dojo'),el('h1','Fra hvidt til sort bælte'),note('Træn dit pensum, saml medaljer og gør dig fortjent til din næste virtuelle graduering. Log ind for at gemme dine træningsdage og spille dagens quiz.'),btn('Log ind eller opret konto',()=>{nextLogin=true;changePage('auth')},'primary'),copyLink()));return}
   root.append(note('Henter din træning…'));const daily=autoDaily,eth=autoEtiquette,course=autoCourse;autoCourse=null;autoDaily=autoEtiquette=false;if(autoKata){autoKata=false;call('start',{kind:'kata'})}else if(course!==null)call('start',{kind:'learning',course});else if(eth)call('start',{kind:'etiquette'});else if(daily)call('start',{kind:'daily'});else call('home')
  }
  let nextLogin=false;
@@ -1991,6 +2039,126 @@ const dojo=(()=>{
    note('Består du ikke, kræver næste forsøg '+r.rest+' døgns ventetid og mindst to nye pensumrunder.'),
    actions(btn('Vent med prøven',()=>{dashboard(h);window.scrollTo(0,0)}),btn('Start graduering',()=>call('start',{kind:'exam'}),'primary'))));window.scrollTo(0,0)
  }
+ function addCommunity(){
+  const personal=[...root.children],menu=box('kmMenu'),host=box('kmSocial'),body=box('kmBody'),status=el('p',undefined,'kmNotice');
+  const self=user.id;
+  let section=clubInvite?1:0,d=null,person='',friendsOnly=false,period='w',sort='score',pending=false;
+  root.prepend(menu,host);host.append(status,body);status.setAttribute('role','status');status.hidden=true;
+  const panel=(...nodes)=>box('panel kmCard',...nodes);
+  const pill=(name,selected,cb)=>{const b=btn(name,cb,'kmPill');b.setAttribute('aria-pressed',String(selected));return b};
+  const here=()=>host.isConnected&&user?.id===self&&page==='dojo';
+  const notice=t=>{status.hidden=!t;status.textContent=t};
+  function tabs(){
+   personal.forEach(x=>x.hidden=section!==0);host.hidden=section===0;
+   menu.replaceChildren(...['Min træning','Aktivitet','Venner','Ranglister'].map((label,i)=>pill(label,i===section,()=>{
+    if(pending&&i!==0)return;section=i;person='';tabs();if(i)load();
+   })),copyLink());
+  }
+  async function load(op='home',args={}){
+   if(pending||!here())return;
+   pending=true;notice(op==='home'?'Henter dojoen…':'Gemmer…');body.inert=true;
+   try{
+    const {data,error}=await client.rpc('karate_social',{p_action:op,p_args:args});
+    if(!here())return;
+    if(error)throw error;
+    if(!data?.me)throw Error();
+    d=data;
+    if(op==='join'||clubInvite===d.code){clubInvite='';if(location.hash.startsWith('#dojo='))history.replaceState(null,'',location.pathname+location.search)}
+    if(op==='share'||op==='leave'){person='';friendsOnly=false;section=section?1:0}
+    notice('');tabs();render();
+   }catch(e){
+    if(!here())return;
+    notice(e.code==='P0001'?e.message:'Kunne ikke hente fællesskabet. Prøv igen om lidt.');
+    if(!d)body.replaceChildren(btn('Prøv igen',()=>load()));
+   }finally{pending=false;body.inert=false}
+  }
+  function enrollment(){
+   const code=el('input'),name=el('input');
+   code.placeholder='Klubkode eller invitationslink';code.value=clubInvite;name.placeholder='Klubbens navn';name.maxLength=32;
+   for(const input of [code,name]){input.autocomplete='off';input.setAttribute('aria-label',input.placeholder)}
+   const join=()=>load('join',{code:code.value.trim().split('#dojo=').pop()});
+   const create=()=>load('create',{title:name.value.trim()});
+   body.append(panel(tag('Min dojo · Fællesskab'),title(clubInvite?'Du har fået en klubinvitation':'Find dine klubkammerater'),note('Vælg én dojo. Her kan I følge hinanden, give OSU og løse missioner sammen. Du vælger bagefter, om du vil dele nye resultater.')),
+    box('kmGrid',panel(title('Brug en invitation'),code,btn('Deltag med kode',join,'primary')),
+    panel(title('Opret en dojo'),name,small('Vælg et klubnavn til klubpokalen. Alle i dojoen kan dele jeres invitation.'),btn('Opret dojo',create,'primary'))),
+    panel(title('Åben dojo'),note('Her kan alle spillere i Karate Mastery deltage. Den åbne dojo er ikke med i klubpokalen.'),btn('Vælg åben dojo',()=>load('join',{code:'OPEN'}))));
+  }
+  function settings(){
+   const active=d.shared&&d.visible;
+   const card=panel(title(d.shared?'Din deling':'Deling er slået fra'),note('Ved deling kan de andre, der deler i dojoen, se dit spillernavn, dit virtuelle bælte og nye resultater fra Min dojo. Kun klubnavn og fælles point vises på tværs af klubber. Din tidligere træning forbliver privat her.'));
+   if(!d.visible)card.append(note('Din profil er skjult. Gør den synlig under Udfordringer, hvis du vil dele.'),btn('Gå til Udfordringer',()=>changePage('duels')));
+   if(d.shared)card.append(small('Når du slår deling fra, fjernes dine opslag, OSU og følgerforbindelser her. Din egen træning bevares.'),btn('Slå deling fra',()=>{if(confirm('Fjern delte resultater, OSU og følgerforbindelser i dojoen?'))load('share',{on:false})}));
+   else if(d.visible)card.append(btn('Del nye resultater',()=>load('share',{on:true}),'primary'));
+   if(d.code!=='OPEN')card.append(tag('Klubkode'),el('strong',d.code.match(/.{4}/g).join(' ')),copyLink(d.code),small('Send kun klubinvitationen til dem, du vil have med.'));
+   card.append(btn('Forlad dojo',()=>{if(confirm('Forlad dojoen og fjern dine opslag, OSU og følgerforbindelser? Din træning bevares. Hvis du er sidste medlem, lukker klubben.'))load('leave')}));
+   if(!active)return card;
+   const det=el('details');det.append(el('summary','Invitér og styr deling'),card);return det;
+  }
+  const lookup=id=>d.players.find(p=>p.id===id);
+  function open(id){person=id;render();menu.scrollIntoView({block:'start'})}
+  function playerLink(p){return btn(p.name+(p.id===d.me?' (dig)':''),()=>open(p.id),'kmPlayer')}
+  function follow(p){return pill(p.following?'Følger ✓':'Følg',p.following,()=>load('follow',{player:p.id,on:!p.following}))}
+  function events(list){
+   const out=box('kmStream');
+   if(!list.length)out.append(note(friendsOnly&&!person?'Følg en spiller under Venner for at se nye opslag her.':'Her dukker nye præstationer op, når en spiller gennemfører en runde med rigtige svar.'));
+   for(const e of list){
+    const p=lookup(e.player);if(!p)continue;
+    const label=e.grade?'🥋 Opnåede '+beltTitle(e.grade).toLowerCase():(e.perfect?'⭐ Alle rigtige · ':'✓ Gennemførte ')+(names[e.kind]||'en dojo-runde');
+    const clap=e.player===d.me?el('b','👊 '+e.osu):pill('👊 OSU · '+e.osu,e.mine,()=>load('osu',{player:e.player,event:e.id,on:!e.mine}));
+    out.append(box('kmLine',box('',playerLink(p),el('div',label),small(date(e.time))),clap));
+   }
+   return out;
+  }
+  function profile(p){
+   const card=panel(btn('← Tilbage',()=>open('')),tag('Spillerprofil'),title(p.name),badge(p.belt));
+   if(p.id!==d.me)card.append(actions(follow(p),btn('Udfordr',()=>duelUI.challenge(p.id),'primary')));
+   card.append(note('Siden deling blev slået til'),box('kmMetrics',...['rounds','perfect','passed'].map((k,i)=>box('',el('strong',p.stats[k]||0),small(['Runder','Fejlfri','Gradueringer'][i])))),title('Seneste præstationer'),events(d.feed.filter(e=>e.player===person)));
+   return card;
+  }
+  function missions(){
+   const card=panel(tag('Holdånd'),title('Fælles missioner'));
+   for(const [key,goal,label] of [['wrounds',15,'runder i denne uge'],['wscore',150,'rigtige i denne uge'],['mdays',30,'træningsdage i denne måned']]){
+    const value=d.players.reduce((n,p)=>n+(p.stats[key]||0),0),bar=el('progress');
+    bar.max=goal;bar.value=Math.min(value,goal);bar.setAttribute('aria-label',label);
+    card.append(box('kmMission',el('b',(value>=goal?'🏆 ':'')+value+' / '+goal+' '+label),bar));
+   }
+   card.append(small('En træningsdag pr. spiller pr. dag. Runder med mindst ét rigtigt svar tæller.'));return card;
+  }
+  function rankings(){
+   const card=panel(tag('Klubben'),title('Ranglister'),actions(...['Denne uge','Denne måned'].map((s,i)=>pill(s,period===['w','m'][i],()=>{period=i?'m':'w';render()}))),
+    actions(...['score','rounds','days'].map((k,i)=>pill(['Rigtige svar','Runder','Træningsdage'][i],k===sort,()=>{sort=k;render()}))));
+   const table=(players,teams=false)=>{
+    const rows=box('kmStream'),points=p=>teams?p[period+'score']:p.stats[period+sort]||0;
+    let place=0,last=-1;
+    players.filter(p=>points(p)>0).sort((a,b)=>points(b)-points(a)).forEach((p,i)=>{
+     if(last!==points(p)){place=i+1;last=points(p)}
+     rows.append(box('kmLine',actions(el('b',place+'.'),teams?el('strong',p.title+(p.mine?' · jer':'')):playerLink(p)),el('b',points(p))));
+    });
+    if(!place)rows.append(note('Ingen resultater i perioden endnu.'));return rows;
+   };
+   card.append(table(d.players));
+   return box('kmGrid',card,panel(tag(period==='w'?'Ugens konkurrence':'Månedens konkurrence'),title('🏆 Klubpokalen'),note('Klubber med mindst to aktive spillere i perioden konkurrerer på antal rigtige svar. Kun klubbens samlede resultat vises.'),table(d.cup,true)));
+  }
+  function render(){
+   body.replaceChildren();if(!d.club){enrollment();return}
+   const head=box('kmHead',box('',tag('Min dojo'),title(d.club)),actions(btn('Opdatér',()=>load()),settings()));
+   body.append(head);
+   if(clubInvite&&clubInvite!==d.code)body.append(note('Du har en invitation til en anden dojo. Du skal forlade din nuværende dojo for at skifte.'));
+   if(!d.shared||!d.visible)return;
+   if(person&&lookup(person)){body.append(profile(lookup(person)));return}
+   person='';
+   const filters=actions(pill('Alle',!friendsOnly,()=>{friendsOnly=false;render()}),pill('Følger',friendsOnly,()=>{friendsOnly=true;render()}));
+   if(section===1)body.append(box('kmGrid',panel(title('Seneste præstationer'),filters,events(d.feed.filter(e=>!friendsOnly||lookup(e.player)?.following))),missions()));
+   if(section===2){
+    const roster=panel(title('Spillere i dojoen'),filters);
+    for(const p of d.players.filter(p=>!friendsOnly||p.following))roster.append(box('kmLine',box('',playerLink(p),badge(p.belt)),p.id===d.me?small('Dig'):follow(p)));
+    if(friendsOnly&&!d.players.some(p=>p.following))roster.append(note('Vælg Alle, og tryk på Følg ud for en klubkammerat.'));
+    body.append(roster);
+   }
+   if(section===3)body.append(rankings());
+  }
+  tabs();if(section)load();
+ }
  function dashboard(h){
   state=h;const s=h.stats,a=h.active,r=h.req;
   const gate=examGate(h),medals=awards(h),daily=dailyRank(h);
@@ -2029,6 +2197,7 @@ const dojo=(()=>{
   if(!h.history.length)history.append(note('Din første afsluttede runde vises her.'));
   h.history.forEach(x=>history.append(box('djRecord',box('',el('strong',names[x.kind]+(x.kind==='exam'?' · '+(x.outcome==='passed'?'Bestået':'Ikke bestået'):'')),small(date(x.finished))),el('b',x.score+'/'+(x.kind==='exam'?h.path[x.stage].size:x.total)+' · +'+x.gained+' XP'))));
   root.replaceChildren(top,box('dkTeaser',box('',small('Dojo-etikette'),el('strong','Dojo kun og senpai')),actions(btn('Lær eden udenad',()=>changePage('oath')),btn('Øv senpai-rollen',()=>dojoKun.openLead()))),box('djLayout',box('djStack',games,box('panel djHelp',detail),medals,history),box('djStack',gate,daily,path)));
+  addCommunity();
  }
  function dailyRank(h){
   const area=box('panel djRank',tag(h.day.split('-').reverse().join('.')),title('Dagens rangliste'));area.tabIndex=-1;
@@ -2135,6 +2304,7 @@ const dojo=(()=>{
 
 $('openDojo').onclick=()=>changePage('dojo');
 const duelUI=(()=>{
+ let challengeId='';
  const root=$('duelContent'), dialog=$('duelInvite'), status=$('duelMessage');
  const btn=(label,fn,cls='secondary')=>reviewActionButton(label,fn,cls);
  const box=(cls,...nodes)=>{const d=el('div',undefined,cls);d.append(...nodes);return d};
@@ -2175,7 +2345,7 @@ const duelUI=(()=>{
   }finally{if(token===rev){busy=false;controls.forEach(b=>b.disabled=false)}}
  }
  function enter(){
-  if(!user){mode='guest';root.replaceChildren(box('panel duelIntro',main('Udfordr en klubkammerat'),note('Spil samme quiz, når det passer jer. I kan se, hvem der vandt, så snart begge har svaret.'),btn('Log ind eller opret konto',()=>{$('joinDuels').checked=true;changePage('auth')},'primary full')));return}
+  if(!user){mode='guest';root.replaceChildren(box('panel duelIntro',main('Udfordr en klubkammerat'),note('Spil samme quiz, når det passer jer. I kan se, hvem der vandt, så snart begge har svaret.'),btn('Log ind eller opret konto',()=>{$('joinDuels').checked=true;changePage('auth')},'primary full'),copyLink()));return}
   mode='loading';search='';root.replaceChildren(note('Henter udfordringer…'));
   action(async()=>({home:await call('home')}));
  }
@@ -2212,7 +2382,13 @@ const duelUI=(()=>{
   if(!open.length)live.classList.add('noDuels');
   const find=directory(h,open),ranks=standings(h);
   title.lastChild.append(btn('Rangliste ↓',()=>{const t=ranks.querySelector('h2');t.scrollIntoView({block:'start'});t.focus({preventScroll:true})},'duelJump'));
-  root.replaceChildren(title,box('duelBoard',box('duelColumn',stats,live,history),box('duelColumn',find,ranks)));
+  title.lastChild.append(copyLink());root.replaceChildren(title,box('duelBoard',box('duelColumn',stats,live,history),box('duelColumn',find,ranks)));
+  if(challengeId){
+   const id=challengeId;challengeId='';
+   const p=h.players.find(x=>x.id===id);
+   if(p&&h.me.visible&&!open.some(m=>m.rival_id===id))invite(p);
+   else tell('Tjek åbne dueller og spillerens synlighed.');
+  }
  }
  function standings(h){
   const area=box('panel duelRanks');
@@ -2347,8 +2523,9 @@ const duelUI=(()=>{
  }
  setInterval(()=>poll(),30000);document.addEventListener('visibilitychange',()=>poll());
  return {
-  change(to){++rev;search='';if(to!=='duels')editNext=false;busy=false;if(to!=='auth')$('joinDuels').checked=false;if(dialog.open)dialog.close();mode='';tell();root.replaceChildren();if(to==='duels')enter()},
-  session(){reset();if(page==='duels')enter();else if(user)poll(true)},
+  challenge(id){challengeId=id;changePage('duels')},
+  change(to){if(to!=='duels')challengeId='';++rev;search='';if(to!=='duels')editNext=false;busy=false;if(to!=='auth')$('joinDuels').checked=false;if(dialog.open)dialog.close();mode='';tell();root.replaceChildren();if(to==='duels')enter()},
+  session(){challengeId='';reset();if(page==='duels')enter();else if(user)poll(true)},
   loginRoute:()=>{editNext=$('joinDuels').checked;return editNext?'duels':'home'}
  };
 })();
@@ -3210,6 +3387,6 @@ const kataLab=(()=>{
 academy.reset();
 bindArtReview();
 bindQuizFeedback();
-init();
+init().then(()=>{if(clubInvite&&page==='home')changePage('dojo')});
 </script>
 </body></html>
