@@ -7,7 +7,7 @@
 <link rel="apple-touch-icon" type="image/png" sizes="167x167" href="./icon-167.png">
 <link rel="apple-touch-icon" type="image/png" sizes="152x152" href="./icon-152.png">
 <link rel="icon" type="image/png" sizes="48x48" href="./icon-48.png">
-<title>Karate Mastery</title><meta name="application-version" content="54">
+<title>Karate Mastery</title><meta name="application-version" content="55">
 <style>
 :root{color-scheme:light;--bg:#f4f3ef;--surface:#fff;--ink:#202123;--sub:#666966;--line:#e4e3de;--red:#b83832;--green:#24744d;--dark:#202323}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.5}button,input,select{border-radius:8px}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ca7169;outline-offset:3px}button{border:0}.wrap{max-width:1120px;margin:auto;padding:0 24px}header{background:#1b1e1e;color:white;border-bottom:4px solid var(--red)}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 0}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:-.4px;font-size:19px}.mark{width:37px;height:37px;display:grid;place-items:center;background:var(--red);font-family:serif;font-size:21px;border-radius:4px;line-height:1}.brand small{display:block;color:#a7aaa7;font-size:10px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase}.top-actions{display:flex;align-items:center;gap:9px}.top .secondary{color:white;background:#323737;border:1px solid #515554;padding:8px 13px}.nav{display:flex;gap:26px;overflow:auto}.nav button{background:transparent;color:#aaaead;padding:11px 1px 13px;border-radius:0;font-size:14px;white-space:nowrap;border-bottom:3px solid transparent}.nav .active{color:white;border-color:#e96e64;font-weight:700}
@@ -775,7 +775,7 @@ input:disabled,textarea:disabled,select:disabled,.option:disabled{opacity:1;-web
  </dialog>
 </section>
 <section id="auth" hidden><div class="panel authbox"><h2>Din træningsprofil</h2><p class="muted">Log ind eller opret en konto med din e-mailadresse og adgangskode for at gemme og se dine resultater på flere enheder.</p><div id="authInfo"></div><form id="authForm"><div class="field"><label for="email">E-mail</label><input id="email" type="email" autocomplete="email" required></div><div class="field"><label for="password">Adgangskode</label><input id="password" type="password" autocomplete="current-password" required minlength="6"></div><label class="visual-filter"><input type="checkbox" id="joinDuels">Redigér spillernavn og synlighed efter login eller oprettelse</label><p class="muted">Nye spillere får et tilfældigt navn på spillerlisten. Du kan ændre navnet eller skjule din profil under Udfordringer. Andre spillere ser aldrig din e-mail.</p><button class="primary full" id="login" type="submit">Log ind</button><button class="secondary full section-gap" id="register" type="button">Opret konto</button></form><p id="authMessage" role="status" aria-live="polite"></p><button type="button" class="secondary full" id="profileDuels" hidden>Mit spillernavn og udfordringer</button><button id="logout" class="secondary full section-gap" hidden>Log ud</button><button id="guest" class="secondary full section-gap">Tilbage til træning</button></div></section>
-<div class="footer">Karate Mastery · v54 · Terminologi: DKU 2010. Uafhængigt træningsværktøj.</div>
+<div class="footer">Karate Mastery · v55 · Terminologi: DKU 2010. Uafhængigt træningsværktøj.</div>
 </main>
 <dialog id="quizFeedbackDialog" aria-labelledby="quizFeedbackTitle"><h2 id="quizFeedbackTitle"></h2><p id="quizFeedbackPrompt" class="review-note" hidden></p><p id="quizFeedbackGuest" class="muted" hidden></p><button id="quizFeedbackGuestLogin" class="secondary full" type="button" hidden>Log ind</button><form id="quizFeedbackForm"><div class="field"><label for="quizFeedbackKind">Type</label><select id="quizFeedbackKind"><option value="error">Fejl i spørgsmål eller svar</option><option value="missing">Manglende indhold</option><option value="translation">Oversættelse eller forklaring</option><option value="improvement">Forslag til forbedring</option><option value="other">Andet</option></select></div><div class="field"><label for="quizFeedbackComment">Beskriv dit forslag</label><textarea id="quizFeedbackComment" maxlength="2000" rows="4" required placeholder="Hvad skal ændres eller tilføjes?"></textarea></div><button id="quizFeedbackSend" class="primary full" type="submit">Indsend forslag</button></form><p id="quizFeedbackMessage" role="status" aria-live="polite"></p><button id="quizFeedbackClose" class="secondary full section-gap" type="button">Luk</button></dialog>
 <dialog id="artZoom" aria-labelledby="artZoomTitle">
@@ -789,6 +789,7 @@ input:disabled,textarea:disabled,select:disabled,.option:disabled{opacity:1;-web
 <script src="./art/embedded-v53-05.js"></script>
 <script src="./art/embedded-v53-06.js"></script>
 <script src="./art/embedded-v53-07.js"></script>
+<script src="./kata/pinan-v55.js"></script>
 <script>
 'use strict';
 // Indsæt KUN projektets URL og publishable key (eller legacy anon key).
@@ -913,7 +914,7 @@ const STANCE_ART={"fudodachi":{"text":"Fødderne omtrent i skulderbredde med tæ
  }
 }
 for(const art of Object.values(STANCE_ART))for(const field of Object.keys(art))if(typeof art[field]==="string"&&art[field].startsWith("asset:"))art[field]=STANCE_ART_ASSETS[art[field].slice(6)];
-const KATA_DEMOS={"taikyokusonoichi":{"url":"https://orenkarate.ru/kata","label":"Find Taikyoku sono ichi i Shinkyokushin-katavideobiblioteket"},"taikyokusononi":{"url":"https://www.youtube.com/watch?v=rs1UMMSJygg","label":"Se Taikyoku sono ni – Shinkyokushin-demonstration"},"taikyokusonosan":{"url":"https://orenkarate.ru/kata","label":"Find Taikyoku sono san i Shinkyokushin-katavideobiblioteket"},"sokugitaikyokusonoichi":{"url":"https://www.youtube.com/watch?v=IuaP8qodcyo","label":"Se Sokugi Taikyoku 1–3 – Shinkyokushin-demonstration"},"sokugitaikyokusononi":{"url":"https://www.youtube.com/watch?v=IuaP8qodcyo","label":"Se Sokugi Taikyoku 1–3 – Shinkyokushin-demonstration"},"sokugitaikyokusonosan":{"url":"https://www.youtube.com/watch?v=IuaP8qodcyo","label":"Se Sokugi Taikyoku 1–3 – Shinkyokushin-demonstration"},"pinansonoichi":{"url":"https://www.youtube.com/watch?v=AzCtpwZaqrE","label":"Se Pinan sono ichi – Shinkyokushin-demonstration"},"pinansononi":{"url":"https://orenkarate.ru/kata","label":"Find Pinan sono ni i Shinkyokushin-katavideobiblioteket"},"pinansonosan":{"url":"https://orenkarate.ru/kata","label":"Find Pinan sono san i Shinkyokushin-katavideobiblioteket"},"pinansonoyon":{"url":"https://www.youtube.com/watch?v=2bP3POB1Qpo","label":"Se Pinan sono yon – Shinkyokushin-demonstration"},"pinansonogo":{"url":"https://orenkarate.ru/kata","label":"Find Pinan sono go i Shinkyokushin-katavideobiblioteket"},"sanchinnokata":{"url":"https://orenkarate.ru/kata","label":"Find Sanchin no kata i Shinkyokushin-katavideobiblioteket"},"tensho":{"url":"https://orenkarate.ru/kata","label":"Find Tensho i Shinkyokushin-katavideobiblioteket"},"yantsu":{"url":"https://orenkarate.ru/kata","label":"Find Yantsu i Shinkyokushin-katavideobiblioteket"},"tsukinokata":{"url":"https://orenkarate.ru/kata","label":"Find Tsuki no kata i Shinkyokushin-katavideobiblioteket"},"saiha":{"url":"https://orenkarate.ru/kata","label":"Find Saiha i Shinkyokushin-katavideobiblioteket"},"gekisaidai":{"url":"https://orenkarate.ru/kata","label":"Find Gekisai dai i Shinkyokushin-katavideobiblioteket"},"gekisaisho":{"url":"https://orenkarate.ru/kata","label":"Find Gekisai sho i Shinkyokushin-katavideobiblioteket"},"seinchin":{"url":"https://orenkarate.ru/kata","label":"Find Seinchin i Shinkyokushin-katavideobiblioteket"},"garyu":{"url":"https://orenkarate.ru/kata","label":"Find Garyu i Shinkyokushin-katavideobiblioteket"},"seipai":{"url":"https://orenkarate.ru/kata","label":"Find Seipai i Shinkyokushin-katavideobiblioteket"},"kanku":{"url":"https://orenkarate.ru/kata","label":"Find Kanku i Shinkyokushin-katavideobiblioteket"},"sushiho":{"url":"https://orenkarate.ru/kata","label":"Find Sushi ho i Shinkyokushin-katavideobiblioteket"}};
+const KATA_DEMOS={"taikyokusonoichi":{"url":"https://orenkarate.ru/kata","label":"Find Taikyoku sono ichi i Shinkyokushin-katavideobiblioteket"},"taikyokusononi":{"url":"https://www.youtube.com/watch?v=rs1UMMSJygg","label":"Se Taikyoku sono ni – Shinkyokushin-demonstration"},"taikyokusonosan":{"url":"https://orenkarate.ru/kata","label":"Find Taikyoku sono san i Shinkyokushin-katavideobiblioteket"},"sokugitaikyokusonoichi":{"url":"https://www.youtube.com/watch?v=IuaP8qodcyo","label":"Se Sokugi Taikyoku 1–3 – Shinkyokushin-demonstration"},"sokugitaikyokusononi":{"url":"https://www.youtube.com/watch?v=IuaP8qodcyo","label":"Se Sokugi Taikyoku 1–3 – Shinkyokushin-demonstration"},"sokugitaikyokusonosan":{"url":"https://www.youtube.com/watch?v=IuaP8qodcyo","label":"Se Sokugi Taikyoku 1–3 – Shinkyokushin-demonstration"},"pinansonoichi":{"url":"https://www.youtube.com/watch?v=AzCtpwZaqrE","label":"Se Pinan sono ichi – Shinkyokushin-demonstration"},"pinansononi":{"url":"https://www.youtube.com/watch?v=srgLuVzwSxQ","label":"Se Pinan sono ni – Shinkyokushin-demonstration"},"pinansonosan":{"url":"https://orenkarate.ru/kata","label":"Find Pinan sono san i Shinkyokushin-katavideobiblioteket"},"pinansonoyon":{"url":"https://www.youtube.com/watch?v=2bP3POB1Qpo","label":"Se Pinan sono yon – Shinkyokushin-demonstration"},"pinansonogo":{"url":"https://orenkarate.ru/kata","label":"Find Pinan sono go i Shinkyokushin-katavideobiblioteket"},"sanchinnokata":{"url":"https://orenkarate.ru/kata","label":"Find Sanchin no kata i Shinkyokushin-katavideobiblioteket"},"tensho":{"url":"https://orenkarate.ru/kata","label":"Find Tensho i Shinkyokushin-katavideobiblioteket"},"yantsu":{"url":"https://orenkarate.ru/kata","label":"Find Yantsu i Shinkyokushin-katavideobiblioteket"},"tsukinokata":{"url":"https://orenkarate.ru/kata","label":"Find Tsuki no kata i Shinkyokushin-katavideobiblioteket"},"saiha":{"url":"https://orenkarate.ru/kata","label":"Find Saiha i Shinkyokushin-katavideobiblioteket"},"gekisaidai":{"url":"https://orenkarate.ru/kata","label":"Find Gekisai dai i Shinkyokushin-katavideobiblioteket"},"gekisaisho":{"url":"https://orenkarate.ru/kata","label":"Find Gekisai sho i Shinkyokushin-katavideobiblioteket"},"seinchin":{"url":"https://orenkarate.ru/kata","label":"Find Seinchin i Shinkyokushin-katavideobiblioteket"},"garyu":{"url":"https://orenkarate.ru/kata","label":"Find Garyu i Shinkyokushin-katavideobiblioteket"},"seipai":{"url":"https://orenkarate.ru/kata","label":"Find Seipai i Shinkyokushin-katavideobiblioteket"},"kanku":{"url":"https://orenkarate.ru/kata","label":"Find Kanku i Shinkyokushin-katavideobiblioteket"},"sushiho":{"url":"https://orenkarate.ru/kata","label":"Find Sushi ho i Shinkyokushin-katavideobiblioteket"}};
 function stanceArt(term){return term&&STANCE_ART[norm(term.jp)]}
 function hasVisual(term){const art=stanceArt(term);return !!(art?.src||art?.photo||art?.technique||art?.contactDrawing)}
 function openArtZoom(img,term){
@@ -2975,28 +2976,31 @@ const academy=(()=>{
 
 const kataLab=(()=>{
  const root=$('kataLab'),speech=window.speechSynthesis;
- const forms=['Taikyoku sono ichi','Taikyoku sono ni','Taikyoku sono san'];
+ const forms=['Taikyoku sono ichi','Taikyoku sono ni','Taikyoku sono san','Pinan sono ichi','Pinan sono ni'];
  const category=id=>'Kata · '+forms[id]+' · ';
- let form=0,title=forms[0],cat=category(0),expanded=false;
+ let form=0,title=forms[0],cat=category(0),expanded=false,pinanReady=false;
+ const pinan=()=>form>=3;
  const summaries=['Lave parader og stød i mellemhøjde i Zenkutsu dachi.','Samme rute som Ichi. Alle stød går i hovedhøjde.','Uchi uke i Kokutsu dachi på tværs. Stød i mellemhøjde på tværs og i hovedhøjde på langs.'];
  const groups=['Tekniknavne','Rækkefølge','Stande og sider','Retninger','Kiai og rytme'];
  const modes={next:'Hvad kommer nu?',route:'Find vej',build:'Byg navnet',wrong:'Find fejlen',test:'Hele kataen'};
- const turnText=['Gå frem','90° til venstre','180° til højre','270° til venstre'];
+ const turnText=PINAN55.turns;
  const sides=['Hidari','Migi'],daSides=['Venstre','Højre'],tech=['Gedan barai','Chudan oi tsuki','Jodan oi tsuki','Chudan uchi uke'],dan=['Nedadgående parade','Stød i mellemhøjde','Stød i hovedhøjde','Indvendig parade i mellemhøjde'];
- const stance=s=>s.kind===3?'Kokutsu dachi':'Zenkutsu dachi';
+ const stance=s=>pinan()?PINAN55.stance(s):s.kind===3?'Kokutsu dachi':'Zenkutsu dachi';
  const altKind=[1,0,1,0];
- const rhythm=s=>s.kiai?(s.n===8||s.n===16)&&!useClub?'Giv kiai på det tredje stød i serien, samtidig med at stødet rammer.':'Giv kiai sammen med teknikken.':'Udfør trinnet uden kiai.';
- const directions=['↑ Mod fronten','→ Mod højre væg','↓ Mod bagvæggen','← Mod venstre væg'];
+ const rhythm=s=>s.kiai?pinan()?(!useClub&&form===3&&s.n===8?'Kiai på den tredje høje parade.':!useClub&&form===3&&s.n===16?'Kiai på det tredje stød.':!useClub&&form===4&&s.n===8?'Kiai sammen med Yonhon nukite.':!useClub&&form===4&&s.n===20?'Kiai sammen med sidste Jodan uke.':'Giv kiai sammen med teknikken.'):(s.n===8||s.n===16)&&!useClub?'Giv kiai på det tredje stød i serien, samtidig med at stødet rammer.':'Giv kiai sammen med teknikken.':'Udfør trinnet uden kiai.';
+ const directions=PINAN55.directions;
  const glossary={Hidari:'venstre',Migi:'højre',Gedan:'lavt niveau',barai:'fejende blokering',Chudan:'mellemhøjde',oi:'samme side som forreste ben',tsuki:'stød',Jodan:'hovedhøjde',uchi:'indvendig',uke:'parade'};
  const parts=['Første tværlinje','Frem mod fronten','Øverste tværlinje','Tilbage gennem midten','Sidste tværlinje'];
  const turns=[1,0,2,0,1,0,0,0,3,0,2,0,1,0,0,0,3,0,2,0];
  // Positions indicate the front foot on a schematic embusen, not measured foot lengths.
  const points=[[0,0],[-1,0],[-2,0],[1,0],[2,0],[0,1],[0,2],[0,3],[0,4],[1,4],[2,4],[-1,4],[-2,4],[0,3],[0,2],[0,1],[0,0],[-1,0],[-2,0],[1,0],[2,0]];
- const sequence=id=>turns.map((t,i)=>({n:i+1,t,side:[0,1,1,0,0,1,0,1][i%8],kind:id===2&&[0,2,8,10,16,18].includes(i)?3:t?0:id===1||id===2&&(i>=5&&i<=7||i>=13&&i<=15)?2:1,kiai:i===7||i===15,note:''}));
+ const partNames=()=>pinan()?PINAN55.refs[form].parts:parts;
+ const sequence=id=>id>=3?PINAN55.seq(id):turns.map((t,i)=>({n:i+1,t,side:[0,1,1,0,0,1,0,1][i%8],kind:id===2&&[0,2,8,10,16,18].includes(i)?3:t?0:id===1||id===2&&(i>=5&&i<=7||i>=13&&i<=15)?2:1,kiai:i===7||i===15,note:''}));
  let base=sequence(0);
- const short=s=>sides[s.side]+' '+tech[s.kind].toLowerCase(),da=s=>daSides[s.side]+' '+dan[s.kind].toLowerCase();
+ const short=s=>pinan()?PINAN55.short(s):sides[s.side]+' '+tech[s.kind].toLowerCase(),da=s=>pinan()?PINAN55.da(s):daSides[s.side]+' '+dan[s.kind].toLowerCase();
+ const another=s=>pinan()?PINAN55.available(form).find(k=>k!==s.kind):form===0?1-s.kind:form===1?(s.kind===0?2:0):altKind[s.kind];
  const named=s=>short(s)+(s.kiai?' · Kiai':'');
- const kana=s=>(s.side?'みぎ':'ひだり')+'、'+['げだんばらい','ちゅうだん おいづき','じょうだん おいづき','ちゅうだん うちうけ'][s.kind]+(s.kiai?'、きあい':'');
+ const kana=s=>pinan()?PINAN55.kana(s):(s.side?'みぎ':'ひだり')+'、'+['げだんばらい','ちゅうだん おいづき','じょうだん おいづき','ちゅうだん うちうけ'][s.kind]+(s.kiai?'、きあい':'');
  const day=d=>new Date(d).toLocaleDateString('sv-SE',{timeZone:'Europe/Copenhagen'});
  const D=(cls,...kids)=>{const a=el('div',undefined,cls);a.append(...kids);return a};
  const row=(...kids)=>D('ktRow',...kids),stack=(...kids)=>D('ktStack',...kids);
@@ -3016,8 +3020,8 @@ const kataLab=(()=>{
   let dir=0;
   steps=base.map((s,i)=>{
    const c=useClub&&club.find(x=>x.step_no===i+1);
-   const v=c?{...s,side:c.side,kind:c.technique,kiai:c.kiai,note:c.note}:s;
-   dir=(dir+[0,3,2,1][s.t])%4;
+   const v=c?{...s,side:c.side,kind:c.technique,kiai:c.kiai,note:c.note,detail:pinan()&&(c.side!==s.side||c.technique!==s.kind)?'Klubbens tilpassede trin: brug instruktørens note og den viste rute.':s.detail}:s;
+   dir=pinan()?s.dir:(dir+[0,3,2,1][s.t])%4;
    return {...v,dir}
   })
  }
@@ -3027,8 +3031,8 @@ const kataLab=(()=>{
  }
  function selectForm(id){
   stop();++serial;form=id;title=forms[id];cat=category(id);base=sequence(id);
-  opt.lo=0;opt.hi=19;
-  pos=Math.max(0,Math.min(19,Number(read('step',0))||0));club=[];useClub=false;publicInfo=null;setSteps();home();load()
+  opt.lo=0;opt.hi=base.length-1;
+  pos=Math.max(0,Math.min(base.length-1,Number(read('step',0))||0));club=[];useClub=false;publicInfo=null;setSteps();home();load()
  }
  let nextForm=null;
  function openForm(id){nextForm=id;changePage('kataLab')}
@@ -3036,17 +3040,18 @@ const kataLab=(()=>{
   stop();++serial;view='';root.replaceChildren();
   if(to!=='duels')duel=false;
   if(to==='duels'&&!expanded&&user)load();if(to!=='kataLab')return;
-  const saved=read('active',0,0),id=nextForm??([0,1,2].includes(saved)?saved:0);nextForm=null;
+  const saved=read('active',0,0),id=nextForm??([0,1,2,3,4].includes(saved)?saved:0);nextForm=null;
   store('active',id,0);selectForm(id)
  }
- function session(){expanded=false;club=[];publicInfo=null;useClub=false;duel=false;setSteps();if(page==='kataLab')enter(page)}
+ function session(){expanded=false;pinanReady=false;club=[];publicInfo=null;useClub=false;duel=false;setSteps();if(page==='kataLab')enter(page)}
  async function load(){
   const token=serial,id=user?.id;
   if(!client)return;
   try{
    const {data,error}=await client.rpc('karate_kata46',{p_action:'info',p_args:{}});
    if(id!==user?.id||token!==serial||error||!Array.isArray(data?.steps))return;
-   expanded=data.kata51===true;publicInfo=data;club=form===0?data.steps:expanded?(data.extra||[]).filter(x=>x.kata===form):[];
+   expanded=data.kata51===true;publicInfo=data;club=form===0?data.steps:form<3&&expanded?(data.extra||[]).filter(x=>x.kata===form):[];
+   pinanReady=data.kata55===true;if(pinan()&&pinanReady)club=(data.pinan_steps||[]).filter(x=>x.kata===form);
    if(view==='home'){useClub=club.length>0&&read('club',false)===true;setSteps();home()}
   }catch{}
  }
@@ -3057,25 +3062,38 @@ const kataLab=(()=>{
  const top=t=>D('ktBetween',btn('‹ Kata',()=>{home();window.scrollTo(0,0)},'ktBack'),tag(t));
  const panel=(...kids)=>D('panel ktStack',...kids);
  function map(n,small=false){
-  const xy=([x,y])=>[155+x*58,245-y*51],pt=i=>xy(points[i]).join(',');
-  const [x,y]=xy(points[n]),deg=n?steps[n-1].dir*90:0;
+  const routePoints=pinan()?[[0,0],...steps.map(s=>s.point)]:points;
+  const xy=([x,y])=>[155+x*58,245-y*51],pt=i=>xy(routePoints[i]).join(',');
+  const [x,y]=xy(routePoints[n]),deg=n?(pinan()?PINAN55.angles[steps[n-1].dir]:steps[n-1].dir*90):0;
   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
   svg.setAttribute('viewBox','0 0 310 285');svg.setAttribute('role','img');
   svg.setAttribute('aria-label','Embusen set oppefra. '+(n?'Trin '+n+' · '+directions[steps[n-1].dir]:'Start mod fronten'));
-  const line=i=>{const [a,b]=xy(points[i-1]),[c,d]=xy(points[i]);return a!==c&&b!==d?'M'+a+' '+b+' H'+c+' V'+d:'M'+a+' '+b+' L'+c+' '+d};
+  const line=i=>{const [a,b]=xy(routePoints[i-1]),[c,d]=xy(routePoints[i]);return !pinan()&&a!==c&&b!==d?'M'+a+' '+b+' H'+c+' V'+d:'M'+a+' '+b+' L'+c+' '+d};
   svg.innerHTML='<text x="155" y="16" text-anchor="middle" fill="currentColor" font-size="10" font-weight="800" letter-spacing="2">DOJOENS FRONT</text>'+
-   '<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="currentColor" opacity=".21" stroke-width="5" stroke-dasharray="2 8" d="M39 41H271M155 41V245M39 245H271"/>'+
+   '<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="currentColor" opacity=".21" stroke-width="5" stroke-dasharray="2 8" d="'+(pinan()?Array.from({length:steps.length},(_,i)=>line(i+1)).join(' '):'M39 41H271M155 41V245M39 245H271')+'"/>' +
    Array.from({length:n},(_,i)=>'<path d="'+line(i+1)+'" stroke="var(--kAccent)" opacity="'+(i===n-1?1:.42)+'" stroke-width="'+(i===n-1?5:3)+'"/>').join('')+'</g>'+
-   [...new Set(points.map((_,i)=>pt(i)))].map(p=>'<circle cx="'+p.split(',')[0]+'" cy="'+p.split(',')[1]+'" r="4" fill="currentColor" opacity=".42"/>').join('')+
+   [...new Set(routePoints.map((_,i)=>pt(i)))].map(p=>'<circle cx="'+p.split(',')[0]+'" cy="'+p.split(',')[1]+'" r="4" fill="currentColor" opacity=".42"/>').join('')+
    '<text x="155" y="279" text-anchor="middle" fill="currentColor" font-size="10" font-weight="700" letter-spacing="2">START</text>'+
    '<g transform="translate('+x+' '+y+') rotate('+deg+')"><circle r="19" fill="var(--kAccent)" stroke="var(--surface)" stroke-width="3"/><path d="M0 -12L-9 9 0 5 9 9Z" fill="var(--surface)"/></g>';
   return D('ktMap'+(small?' ktSmall':''),svg)
  }
  function terms(s){
+  if(pinan())return fold('Hvad betyder teknikken?',txt(short(s)+' · '+da(s)),txt('Slutstand: '+stance(s)+'. Hidari = venstre; Migi = højre.'),s.kiai?txt('Kiai sammen med den afsluttende teknik.'): '');
   const w=[sides[s.side],...tech[s.kind].split(' ')];
   return fold('Hvad betyder ordene?',...w.map(k=>D('ktBetween',el('b',k),el('span',glossary[k]))),txt(s.kind===3?'I Kokutsu dachi ligger det meste af vægten på det bageste ben.':'Zenkutsu dachi er forlæns stand med vægten på det forreste ben.'),s.kiai?txt('Kiai er kampråbet, som ledsager teknikken.') : '')
  }
  function pic(s,quiz=false){
+  if(pinan()){
+   const keys=PINAN55.kinds[s.kind].art, cards=[];
+   for(const key of keys){
+    const art=STANCE_ART[key];
+    if(!art?.technique||ART_REVIEW_FEEDBACK[key]?.status!=='ok')continue;
+    const term=ART_REVIEW_TERMS.find(t=>norm(t.jp)===key)||{jp:key,da:'Teknikeksempel'};
+    const img=el('img');img.src=art.technique;img.alt=art.techniqueAlt||term.jp;
+    cards.push(D('ktArt',zoomableArt(img,term),txt('Teknikeksempel: '+term.jp+' · ikke nødvendigvis trinets side eller stand.')));
+   }
+   return stack(...cards,txt(cards.length?'Følg trinets beskrevne sider og stand; illustrationerne er generelle teknikeksempler.':'Der findes endnu ikke en godkendt helkropsillustration til denne kombination.'),referenceLink('Se kataens reference ↗',PINAN55.refs[form].video));
+  }
   const t={jp:['Gedan barai','Oi tsuki','Jodan tsuki','Uchi uke'][s.kind],da:dan[s.kind]},art=stanceArt(t),img=el('img');
   img.src=art.technique;img.alt=art.techniqueAlt;
   const showLeft=s.side!==(s.kind>=2?0:1);
@@ -3085,6 +3103,7 @@ const kataLab=(()=>{
   return D('ktArt',img,txt(s.kind>=2?'Se armteknikken her. Brug '+stance(s)+' i kataen.':quiz?'Fra udøverens synsvinkel':daSides[s.side]+' arm og ben forrest'+(showLeft?' · Spejlvendt tegning':'')))
  }
  function explain(s){
+  if(pinan())return stack(txt(s.detail+' '+rhythm(s)),s.note?D('ktHint',el('b','Klubbens note · '),s.note):'',terms(s));
   const move=s.t?('Drej '+turnText[s.t].toLowerCase()+' og før '+daSides[s.side].toLowerCase()+' fod frem.'):'Træd frem med '+daSides[s.side].toLowerCase()+' fod.';
   return stack(txt(move+' '+(s.t===3?'Drej om højre fod. Kroppen drejer tre kvart omgang til venstre. ':'')+['Lad underarmen slutte tæt ved ydersiden af det forreste ben.','Stød i mellemhøjde med samme arm som det forreste ben.','Stød i hovedhøjde med samme arm som det forreste ben.','Hold vægten tilbage i Kokutsu dachi, og før underarmen ud i en indvendig parade.'][s.kind]+' '+rhythm(s)),s.note?D('ktHint',el('b','Klubbens note · '),s.note):'',terms(s))
  }
@@ -3111,8 +3130,8 @@ const kataLab=(()=>{
  const newScreen=fn=>()=>{fn();window.scrollTo(0,0)};
  function home(){
   setSteps();
-  const p=progress(),s=steps[pos],header=D('ktBetween',stack(tag((form===2?'8':'9')+'. kyu  /  DKU 2010  /  Kata'),row(el('h1',title),dojoKun.speaker(title))),D('ktBadge',el('b',p.medal),el('span',p.done+'/5 øvelser · '+Math.min(3,p.days)+'/3 fejlfri dage')));
-  const lead=D('ktLead',tag('Trin '+(pos+1)+' af 20  ·  '+parts[Math.floor(pos/4)]),h(named(s)),txt(da(s)+' · '+stance(s)),D('ktPath',...steps.map((v,i)=>{const b=btn(String(i+1),newScreen(()=>learn(i)),'ktDot');b.title='Åbn trin '+(i+1)+(v.kiai?' · Kiai':'');if(v.kiai)b.classList.add('ktCall');b.setAttribute('aria-label',b.title);b.setAttribute('aria-current',i===pos?'step':'false');return b})),txt('Understregning viser kiai. '+(useClub?'Du træner klubbens variant.':'Giv kiai sammen med det tredje stød i hver lang serie (trin 8 og 16).')),row(go(pos?'Fortsæt trin for trin':'Lær trin for trin',newScreen(()=>learn(pos))),btn('Træn med lyd',newScreen(audio))));
+  const p=progress(),s=steps[pos],header=D('ktBetween',stack(tag((pinan()?PINAN55.refs[form].grade:form===2?'8':'9')+'. kyu  /  DKU 2010  /  Kata'),row(el('h1',title),dojoKun.speaker(title))),D('ktBadge',el('b',p.medal),el('span',p.done+'/5 øvelser · '+Math.min(3,p.days)+'/3 fejlfri dage')));
+  const lead=D('ktLead',tag('Trin '+(pos+1)+' af 20  ·  '+partNames()[Math.floor(pos/4)]),h(named(s)),txt(da(s)+' · '+stance(s)),D('ktPath',...steps.map((v,i)=>{const b=btn(String(i+1),newScreen(()=>learn(i)),'ktDot');b.title='Åbn trin '+(i+1)+(v.kiai?' · Kiai':'');if(v.kiai)b.classList.add('ktCall');b.setAttribute('aria-label',b.title);b.setAttribute('aria-current',i===pos?'step':'false');return b})),txt('Understregning viser kiai. '+(useClub?'Du træner klubbens variant.':pinan()?'Kiai på trin '+PINAN55.refs[form].calls.join(' og ')+'.':'Giv kiai sammen med det tredje stød i hver lang serie (trin 8 og 16).')),row(go(pos?'Fortsæt trin for trin':'Lær trin for trin',newScreen(()=>learn(pos))),btn('Træn med lyd',newScreen(audio))));
   const hero=D('panel ktHero',lead,map(pos+1));
   const cards=D('ktCards');
   function add(no,k,detail,fn){
@@ -3123,25 +3142,26 @@ const kataLab=(()=>{
   add('03  /  Japansk','build','Byg teknikkens navn. Tilføj Kiai til sidst, når det hører til.',()=>quizStart('build'));
   add('04  /  Overblik','wrong','Find det ændrede trin, og placér kiai i rækken.',()=>quizStart('wrong'));
   add('05  /  Uden hjælp','test','Skriv alle 20 trin fra hukommelsen, inklusive kiai.',()=>quizStart('test'));
-  if(!form||expanded)add('06  /  Sammen','Udfordr en spiller','Spil den samme kataquiz mod en anden i klubben.',()=>{duel=title;changePage('duels')});
+  if(pinan()?pinanReady:!form||expanded)add('06  /  Sammen','Udfordr en spiller','Spil den samme kataquiz mod en anden i klubben.',()=>{duel=title;changePage('duels')});
+  else if(pinan())cards.append(txt('Udfordringer i denne kata kræver forbindelse til den opdaterede database.'));
   else add('06  /  Sammen','Udfordr i Ichi','Dueller i Ni og San kræver SQL til version 51.',()=>{duel='Taikyoku sono ichi';changePage('duels')});
   const weekly=panel(tag('Min dojo  /  10 spørgsmål'),h('Ugens kata · Ichi'),txt('Samme spørgsmål hele ugen. Din første fuldførte runde tæller på ugens liste, hvis din profil er synlig. En fuld runde tæller til din streak. Hvert rigtigt svar giver 5 XP én gang pr. dag.'),go(user?'Start ugens runde':'Log ind for at deltage',()=>dojo.startKata()));
   if(user&&publicInfo?.board?.length)weekly.append(fold('Ugens resultater',...publicInfo.board.map(x=>D('ktBetween',x.place+'. '+x.name+(x.mine?' · dig':''),el('b',x.score+'/10')))));
   const detail=panel(tag('Din udvikling'),h('Beherskelse'),mastery(p));
   const info=fold('Om de 20 trin og kilderne',txt('DKU Teknisk Komite 2010, side 13, angiver Taikyoku I til 9. kyu. Trinene følger de to beskrivelser nedenfor. Vi bruger navnet Gedan barai, også kaldet Mae gedan barai i guiden. Lange venstrevendinger er angivet som kroppens drejning på 270°.'),txt('Kortet viser bevægelsesretningen set ovenfra. Afstande og forskydninger er skematiske. Figurerne er eksempler fra teknikbiblioteket.'),referenceLink('Kyokushin Budo Kai · The Ultimate Beginner’s Guide, s. 38 ↗','https://ikc.sport.blog/wp-content/uploads/2021/05/kyokushinbudokai-theultimatebeginnersguide.pdf#page=38'),referenceLink('Jaap Kooman · Taikyoku sono ichi, s. 2–3 ↗','https://www.jaapkooman.nl/documents/kyokushin_karate/taikyoku_sono_ichi_v81.pdf#page=2'),referenceLink('Se Shinkyokushin-demonstration ↗','https://www.youtube.com/watch?v=69RMYec4KKc'));
   const tabs=D('ktForms',...forms.map((name,id)=>{
-   const b=btn(['Ichi','Ni','San'][id],()=>{if(form!==id){store('active',id,0);selectForm(id)}},'ktForm');
+   const b=btn(['Taikyoku Ichi','Taikyoku Ni','Taikyoku San','Pinan Ichi','Pinan Ni'][id],()=>{if(form!==id){store('active',id,0);selectForm(id)}},'ktForm');
    b.setAttribute('aria-pressed',String(id===form));b.title=name;return b
   }));
-  tabs.setAttribute('role','group');tabs.setAttribute('aria-label','Vælg Taikyoku');
-  const source=form?fold('Om de 20 trin og kilderne',txt('DKU Teknisk Komite 2010, side '+(form===1?'13 · Taikyoku II, 9. kyu.':'14 · Taikyoku III, 8. kyu.')+' Rækkefølgen følger Kyokushin Budo Kai. Kortet viser retninger. Illustrationerne viser eksempler på teknikkerne.'),
+  tabs.setAttribute('role','group');tabs.setAttribute('aria-label','Vælg kata');
+  const source=pinan()?fold('Om de 20 tællinger og kilderne',txt('DKU Teknisk Komite 2010, side '+PINAN55.refs[form].page+', '+PINAN55.refs[form].grade+'. kyu. Hæftet angiver pensum, ikke den fulde trintabel.'),txt(PINAN55.refs[form].variant),txt('Kortets afstande er skematiske. Delbevægelser deler et tællepunkt; kortet viser slutretningen. Klubbens version skal kontrolleres med instruktøren.'),referenceLink('Kyokushin Budo Kai · side '+(form===3?'41':'42–43')+' ↗',PINAN55.refs[form].guide),referenceLink('Uppsala · nummereret bevægelsesmønster ↗',PINAN55.refs[form].numbered),referenceLink('Jaap Kooman · nummereret kata ↗',PINAN55.refs[form].extra),referenceLink('Shinkyokushin · demonstration ↗',PINAN55.refs[form].video)):form?fold('Om de 20 trin og kilderne',txt('DKU Teknisk Komite 2010, side '+(form===1?'13 · Taikyoku II, 9. kyu.':'14 · Taikyoku III, 8. kyu.')+' Rækkefølgen følger Kyokushin Budo Kai. Kortet viser retninger. Illustrationerne viser eksempler på teknikkerne.'),
    ...(form===2?[txt('På trin 20 bruger vi Chudan oi tsuki som i guiden. Nogle beskrivelser angiver Jodan oi tsuki her. Følg din instruktør ved lokale variationer.')]:[]),
    referenceLink('Kyokushin Budo Kai · The Ultimate Beginner’s Guide, s. '+(38+form)+' ↗','https://ikc.sport.blog/wp-content/uploads/2021/05/kyokushinbudokai-theultimatebeginnersguide.pdf#page='+(38+form)),
    referenceLink('Jaap Kooman · '+title+' ↗','https://www.jaapkooman.nl/documents/kyokushin_karate/taikyoku_sono_'+(form===1?'ni':'san')+'_v81.pdf#page=2'),
    referenceLink('Se katareference ↗',KATA_DEMOS[norm(title)].url)):info;
   const variant=club.length?row(select('Variant til fri træning',['Standard','Klubbens variation'],+useClub,x=>{useClub=!!x;store('club',useClub);home()}),txt('Dueller, medaljer og ugens kata følger standarden.')):'';
-  open('home',tabs,header,txt(summaries[form]),variant,hero,h('Vælg en øvelse'),cards,D('ktPair',detail,weekly),source);
-  if(publicInfo?.admin&&(!form||expanded))root.append(editor());
+  open('home',tabs,header,txt(pinan()?PINAN55.refs[form].summary:summaries[form]),...(pinan()?[D('ktHint',txt('Referenceversion · '+PINAN55.refs[form].variant))]:[]),variant,hero,h('Vælg en øvelse'),cards,D('ktPair',detail,weekly),source);
+  if(publicInfo?.admin&&(pinan()?pinanReady:!form||expanded))root.append(editor());
   if(user&&!publicInfo)root.append(txt('Klubbens trin og ugens liste kræver forbindelse og SQL til v46.'));
  }
  function speak(parts,after,fail){
@@ -3176,10 +3196,10 @@ const kataLab=(()=>{
   const heading=D('ktBetween',tag('Trin '+s.n+' / 20'+(s.kiai?' · Kiai':'')),row(btn('‹ Forrige',flip(Math.max(0,i-1))),go(i===19?'Afslut':'Næste ›',i===19?newScreen(home):flip(i+1))));
   heading.querySelector('button').disabled=i===0;
   const actions=stack(select('Gå til trin',steps.map(x=>x.n+' · '+named(x)),i,flipTo=>learn(flipTo)),btn('Øv herfra med lyd',newScreen(()=>{opt.lo=i;opt.hi=19;audio()})));
-  const lesson=panel(heading,row(h(short(s)),listen(s)),el('strong',da(s)+' · '+stance(s)),row(tag(turnText[s.t]),tag(directions[s.dir])),explain(s),actions);
+  const lesson=panel(heading,row(h(short(s)),listen(s)),el('strong',da(s)+' · '+stance(s)+(pinan()?' · '+(stance(s)==='Kiba dachi'?'Retning: ':'Forreste ben: ')+daSides[s.side].toLowerCase():'')),row(tag(turnText[s.t]),tag(directions[s.dir])),explain(s),actions);
   const a=el('img');const st=STANCE_ART[norm(stance(s))];a.src=st.technique;a.alt=st.techniqueAlt;
-  const stancePanel=fold('Se standen · '+stance(s),zoomableArt(a,{jp:stance(s),da:s.kind===3?'Baglæns stand':'Forlæns stand'}));
-  const nav=top(title+' · '+(useClub?'Klub · ':'')+parts[Math.floor(i/4)]);
+  const stancePanel=fold('Se standen · '+stance(s),zoomableArt(a,{jp:stance(s),da:pinan()?'Slutstand for tællepunktet':s.kind===3?'Baglæns stand':'Forlæns stand'}));
+  const nav=top(title+' · '+(useClub?'Klub · ':'')+partNames()[Math.floor(i/4)]);
   open('learn',nav,D('ktPair',lesson,panel(D('ktIllustrated',map(i+1,true),pic(s)),stancePanel)));
   if(i===0)lesson.insertBefore(D('ktHint','Start i Fudo dachi. Gør klar på Yoi og begynd på Hajime.'),heading.nextSibling);
   if(i===19)lesson.insertBefore(D('ktHint','På Naore samles fødderne til Fudo dachi. Du vender igen mod fronten.'),actions);
@@ -3242,10 +3262,12 @@ const kataLab=(()=>{
  function explainChange(correct,shown){
   const n=correct.n;
   if(correct.kind!==shown.kind){
+   if(pinan())return 'På trin '+n+' er den korrekte kombination '+short(correct)+' ('+da(correct)+'). Vi havde vist '+short(shown)+'.';
    const reason=useClub?'I klubbens variant':correct.t?'Efter vendingen':'Når du træder frem';
    return reason+' på trin '+n+' skal du udføre '+tech[correct.kind]+' ('+dan[correct.kind].toLowerCase()+'). Vi havde sat '+tech[shown.kind]+' ind i stedet.'
   }
   if(correct.side!==shown.side){
+   if(pinan())return 'Vi havde spejlvendt armene eller benene. På trin '+n+' er det korrekte svar '+short(correct)+'.';
    return 'Vi havde byttet om på højre og venstre. På trin '+n+' er '+daSides[correct.side].toLowerCase()+' fod forrest, så der skal stå '+sides[correct.side]+' i stedet for '+sides[shown.side]+'.'
   }
   const calls=steps.filter(x=>x.kiai).map(x=>x.n);
@@ -3293,11 +3315,11 @@ const kataLab=(()=>{
     entry=el('input');entry.type='text';entry.autocomplete='off';entry.spellcheck=false;entry.setAttribute('aria-label','Dit svar');entry.placeholder='Side, teknik og evt. kiai';
     function submit(){
      const val=entry.value.trim();if(!val)return;
-     const clean=v=>norm(v).replace('maegedan','gedan').replace('seikenchudan','chudan').replace('oizuki','oitsuki');
+     const clean=v=>{let x=norm(v).replace('maegedan','gedan').replace('seikenchudan','chudan').replace('oizuki','oitsuki');return pinan()?x.replaceAll('komekamiuchi','komikame').replaceAll('komikameuchi','komikame').replaceAll('tettsui','tetsui').replaceAll('gyakuzuki','gyakutsuki').replaceAll('junzuki','juntsuki'):x};
      const typed=clean(val);kiaiOK=s.kiai?typed.endsWith('kiai')&&typed.indexOf('kiai')===typed.length-4:!typed.includes('kiai');
      answer(val,typed===clean(expected)||s.kind===3&&typed===clean(expected).replace('chudanuchiuke','uchiuke'))
     }
-    entry.maxLength=110;entry.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();submit()}};
+    entry.maxLength=pinan()?240:110;entry.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();submit()}};
     opts.append(entry,row(go(j===19?'Afslut prøven':'Gem og gå videre',submit),btn('Ved ikke',()=>answer('Ved ikke',false))));
     area=s.kiai?4:1
    }else if(mode==='wrong'){
@@ -3306,13 +3328,13 @@ const kataLab=(()=>{
     const off=call>=0&&Math.random()<.5?call:Math.floor(Math.random()*4);
     target=corrected[off];
     const error={...target};area=call>=0?4:[0,2,4,0,2][j];
-    if(area===4)error.kiai=!error.kiai;else if(area===2)error.side=1-error.side;else error.kind=form===0?1-error.kind:altKind[error.kind];
+    if(area===4)error.kiai=!error.kiai;else if(area===2)error.side=1-error.side;else error.kind=pinan()?another(error):form===0?1-error.kind:altKind[error.kind];
     prompt='Trin '+(i+1)+'–'+(i+4);
     const calls=corrected.filter(x=>x.kiai).map(x=>x.n);
     const timing=calls.length?'Kiai på trin '+calls.join(' og '):'Ingen kiai i denne række';
     expected='Trin '+target.n+' · '+short(target)+' · '+timing;
     change=explainChange(target,error)+' '+(calls.length?calls.map(n=>'Trin '+n+' · '+short(steps[n-1])+'. '+rhythm(steps[n-1])).join(' '):'Der er ingen kiai i disse fire trin.');
-    content.append(h(prompt+' · '+parts[j]),txt('1. De fire trin følger hinanden i kataen. Tryk på det trin, hvor teknikken, siden eller kiai er ændret.'));
+    content.append(h(prompt+' · '+partNames()[j]),txt('1. De fire trin følger hinanden i kataen. Tryk på det trin, hvor teknikken, siden eller kiai er ændret.'));
     let picked=-1;const flags=new Set(),rows=D('ktOptions'),marks=D('ktMarks');
     const check=go('Tjek svar',()=>{
      if(picked<0)return;
@@ -3328,10 +3350,10 @@ const kataLab=(()=>{
     opts.append(rows,el('b','2. Hvor skal der være kiai?'),txt('Markér de rigtige trin. Lad alle stå tomme, hvis der ingen er.'),marks,check)
    }else if(mode==='route'){
     area=3;content.append(h(prompt+' · Hvilken vej?'),map(i,true),txt('Du står nu '+(i?directions[prev.dir].slice(2).toLowerCase():'mod fronten')+'.'));
-    expected=turnText[s.t]+' · '+directions[s.dir];choices(turnText,s.t)
+    expected=turnText[s.t]+' · '+directions[s.dir];choices(pinan()?turnText:turnText.slice(0,4),s.t)
    }else if(build){
     area=mode==='build'?0:1;expected=named(s);
-    content.append(tag(prompt+' · '+parts[Math.floor(i/4)]),h(mode==='build'?da(s):'Hvad kommer nu?'));
+    content.append(tag(prompt+' · '+partNames()[Math.floor(i/4)]),h(mode==='build'?da(s):'Hvad kommer nu?'));
     content.append(txt(prev?'Sidst · '+named(prev):'Du står klar efter Yoi.'),txt('Byg navnet. Tilføj Kiai som sidste ord, hvis trinnet har kiai.'));
     const tokens=[],chosen=row(),bank=row(),submit=go('Tjek svar',()=>{
      kiaiOK=(tokens.at(-1)==='Kiai')===s.kiai&&!tokens.slice(0,-1).includes('Kiai');
@@ -3341,21 +3363,22 @@ const kataLab=(()=>{
     function draw(){
      chosen.replaceChildren(...tokens.map((t,i)=>btn(t,()=>{tokens.splice(i,1);draw()})));
      if(!tokens.length)chosen.append(txt('Dit svar …'));submit.disabled=!tokens.length;
-     for(const b of bank.children)b.disabled=tokens.includes(b.textContent)
+     for(const b of bank.children)b.disabled=pinan()?tokens.length>=expected.split(/\s+/).length+4||b.textContent==='Kiai'&&tokens.includes('Kiai'):tokens.includes(b.textContent)
     }
-    const words=[...new Set([...sides,...steps.flatMap(x=>tech[x.kind].split(' '))])];
+    const words=[...new Set(pinan()?steps.flatMap(x=>short(x).replaceAll('·',' ').split(/\s+/).filter(Boolean)):[...sides,...steps.flatMap(x=>tech[x.kind].split(' '))])];
     for(const t of [...shuffle(words),'Kiai'])bank.append(btn(t,()=>{tokens.push(t);draw()}));
     chosen.classList.add('ktHint');bank.classList.add('ktWords');draw();opts.append(chosen,bank,submit)
    }else{
     content.append(h(prompt+' · Hvad kommer nu?'),txt(prev?'Sidst · '+named(prev):'Du står klar efter Yoi.'));
     const basic=level===0;
     if(basic)content.append(pic(s,true));
-    const stand=[5,12,17].includes(i)||form===2&&[2,16].includes(i);
+    const stand=pinan()?(form===3?[2,16,17]:[1,4,12,15]).includes(i):[5,12,17].includes(i)||form===2&&[2,16].includes(i);
     const names=basic?daSides:sides;
     const label=x=>stand?names[x.side]+' '+stance(x):basic?da(x)+' · '+short(x):short(x);
-    if(stand){area=2;content.append(el('b','Hvilken stand og hvilket forreste ben?'))}
-    const other=stand?(s.kind===3?0:3):form===0?1-s.kind:form===1?(s.kind===0?2:0):altKind[s.kind];
-    const arr=shuffle([s,{...s,side:1-s.side},{...s,kind:other},{...s,side:1-s.side,kind:other}]);
+    if(stand){area=2;content.append(el('b',pinan()?'Hvilken slutstand og hovedside?':'Hvilken stand og hvilket forreste ben?'))}
+    const other=stand&&!pinan()?(s.kind===3?0:3):another(s);
+    const dis=pinan()&&stand?{standOverride:stance(s)==='Zenkutsu dachi'?'Kokutsu dachi':'Zenkutsu dachi'}:{kind:other};
+    const arr=shuffle([s,{...s,side:1-s.side},{...s,...dis},{...s,...dis,side:1-s.side}]);
     const options=D('ktOptions'),choice=D('ktOptions');let selected=null;
     expected=(stand?names[s.side]+' '+stance(s)+' · ':'')+named(s);
     arr.forEach(x=>{
@@ -3393,7 +3416,7 @@ const kataLab=(()=>{
   if(timed.length)result.append(el('strong','Kiai · '+timed.filter(x=>x.kiaiOK).length+' af '+timed.length+' korrekte'),txt('Kiai i '+title+' · '+(steps.filter(x=>x.kiai).map(x=>'Trin '+x.n+' · '+short(x)).join('  /  ')||'Ingen')));
   const mistakes=answers.filter(x=>!x.correct);
   if(mistakes.length)result.append(h('Gennemgå dine svar'));
-  for(const x of mistakes)result.append(D('ktHint',btn('Øv trin '+x.step,()=>learn(x.step),'ktBack'),txt('Dit svar · '+x.response),el('strong','Facit · '+x.expected),x.kataExplanation?txt(x.kataExplanation):''));
+  for(const x of mistakes)result.append(D('ktHint',btn('Øv trin '+x.step,()=>learn(x.step-1),'ktBack'),txt('Dit svar · '+x.response),el('strong','Facit · '+x.expected),x.kataExplanation?txt(x.kataExplanation):''));
   open('result',top(modes[mode]),D('ktNarrow',result));window.scrollTo(0,0);
   async function save(){
    if(uid!==user?.id)return;
@@ -3408,15 +3431,16 @@ const kataLab=(()=>{
   function draw(){
    const s=base[idx],saved=club.find(x=>x.step_no===idx+1),data={step_no:s.n,technique:s.kind,side:s.side,kiai:s.kiai,note:'',...saved};
    const note=el('textarea');note.placeholder='Instruktørens note';note.value=data.note;note.maxLength=280;note.setAttribute('aria-label','Instruktørens note');
-   const controlsRow=row(select('Teknik',form?tech:tech.slice(0,2),data.technique,v=>data.technique=v),select('Side',daSides,data.side,v=>data.side=v),select('Kiai',['Nej','Ja'],+data.kiai,v=>data.kiai=!!v));
+   const kinds=pinan()?PINAN55.available(form):null;
+   const controlsRow=row(select('Teknik',pinan()?kinds.map(k=>PINAN55.short({...s,kind:k})):form?tech:tech.slice(0,2),pinan()?kinds.indexOf(data.technique):data.technique,v=>data.technique=pinan()?kinds[v]:v),select(pinan()?'Forreste ben / hovedside':'Side',daSides,data.side,v=>data.side=v),select('Kiai',['Nej','Ja'],+data.kiai,v=>data.kiai=!!v));
    async function publish(reset){
     if(!confirm((reset?'Nulstil':'Gem')+' trin '+s.n+' for klubbens læsere?'))return;
     const token=serial;
     controls.querySelectorAll('button,textarea,select').forEach(n=>n.disabled=true);msg.textContent='Gemmer …';
     try{
-     const r=await client.rpc('karate_kata46',{p_action:(reset?'reset':'save')+(form?'51':''),p_args:{...data,kata:form,note:note.value.trim(),revision:saved?.revision||0}});
+     const r=await client.rpc('karate_kata46',{p_action:(reset?'reset':'save')+(pinan()?'55':form?'51':''),p_args:{...data,kata:form,note:note.value.trim(),revision:saved?.revision||0}});
      if(token!==serial)return;if(r.error||!r.data?.admin)throw r.error;
-     publicInfo=r.data;club=form?r.data.extra.filter(x=>x.kata===form):r.data.steps;useClub=club.length>0;store('club',useClub);home();root.lastChild.open=true;root.lastChild.scrollIntoView({block:'center'});root.lastChild.append(txt('Trin '+s.n+' er '+(reset?'nulstillet.':'gemt.')))
+     publicInfo=r.data;club=pinan()?r.data.pinan_steps.filter(x=>x.kata===form):form?r.data.extra.filter(x=>x.kata===form):r.data.steps;useClub=club.length>0;store('club',useClub);home();root.lastChild.open=true;root.lastChild.scrollIntoView({block:'center'});root.lastChild.append(txt('Trin '+s.n+' er '+(reset?'nulstillet.':'gemt.')))
     }catch{draw();msg.textContent='Kunne ikke gemme. Genåbn Kata og kontrollér ændringerne.'}
    }
    controls.replaceChildren(select('Trin',base.map(x=>x.n+' · '+short(x)),idx,v=>{idx=v;msg.textContent='';draw()}),controlsRow,note,row(go('Gem klubvariant',()=>publish(false)),...(saved?[btn('Nulstil trin',()=>publish(true))]:[])))
@@ -3427,7 +3451,7 @@ const kataLab=(()=>{
  function refresh(){if(page==='kataLab'&&view==='home'&&!root.querySelector('details[open]'))home()}
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing){stop();if(view==='audio'){audio();root.prepend(txt('Afspilning stoppet, da siden blev skjult.'))}}});
  window.addEventListener('pagehide',stop);
- return {enter,session,refresh,stats,refreshInfo:load,openForm,duel:()=>duel,forms:()=>forms.slice(0,expanded?3:1),master:()=>forms.some((_,id)=>progress(id).level===4)}
+ return {enter,session,refresh,stats,refreshInfo:load,openForm,duel:()=>duel,forms:()=>[...forms.slice(0,expanded?3:1),...(pinanReady?forms.slice(3):[])],master:()=>forms.some((_,id)=>progress(id).level===4)}
 })();
 
 academy.reset();
