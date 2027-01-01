@@ -22,11 +22,33 @@ class E{
  focus(){}scrollIntoView(){}getBoundingClientRect(){return{bottom:0}}
  click(){assert(!this.disabled,'clicked disabled '+this.textContent);this.onclick?.()}
 }
+// Virtual clock and Web Speech mock: models an iOS-style first-call activation gate.
+let now=0,timerNo=0,gesture=false,unlocked=false,spoken=[],voiceSet=[],speechFailure=null,speaking=null;
+const tasks=new Map();
+function schedule(fn,delay=0){const id=++timerNo;tasks.set(id,{fn,at:now+delay});return id}
+function cancel(id){tasks.delete(id)}
+function advance(ms){const until=now+ms;let count=0;for(;;){const next=[...tasks].filter(([,t])=>t.at<=until).sort((a,b)=>a[1].at-b[1].at)[0];if(!next)break;assert(++count<1000,'runaway timer');tasks.delete(next[0]);now=next[1].at;next[1].fn()}now=until}
+const voices={ja:{lang:'ja-JP',localService:true},da:{lang:'da-DK',localService:true}};
+const synth={getVoices:()=>voiceSet,speak(u){
+ spoken.push({text:u.text,lang:u.lang,at:now,userGesture:gesture});
+ if(!gesture&&!unlocked){u.onerror?.({error:'not-allowed'});return}
+ unlocked=true;speaking=u;
+ if(speechFailure===u.lang){schedule(()=>{if(speaking===u){speaking=null;u.onerror?.({error:'synthesis-failed'})}},1);return}
+ schedule(()=>{if(speaking===u)u.onstart?.()},1);
+ schedule(()=>{if(speaking===u){speaking=null;u.onend?.()}},200)
+},cancel(){const u=speaking;speaking=null;u?.onerror?.({error:'canceled'})}};
+class Utterance{constructor(text){this.text=text}}
+class FakeTone{
+ constructor(){this.currentTime=now/1000;this.destination={}}
+ resume(){return Promise.resolve()}
+ createOscillator(){return{frequency:{value:0},connect(){},start(){},stop(){}}}
+ createGain(){return{gain:{value:0,exponentialRampToValueAtTime(){}},connect(){}}}
+}
 const ui=new E('div'),storage=new Map(),attempts=[];
 const art=new Proxy({},{get:(_,key)=>({technique:'data:image/png;base64,AA==',techniqueAlt:String(key)})});
 const feedback=new Proxy({},{get:()=>({status:'ok'})});
 const norm=s=>String(s).normalize('NFD').toLowerCase().replace(/[^a-z0-9]/g,'');
-const context=vm.createContext({console,Intl,Date,Math,JSON,Set,Map,Promise,innerHeight:900,window:{scrollTo(){},addEventListener(){}},document:{createElementNS:(_,tag)=>new E(tag),addEventListener(){}},localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},el:(tag,text,cls)=>new E(tag,text,cls),$:(id)=>ui,Option:class extends E{constructor(t,v){super('option',t);this.value=String(v)}},referenceLink:t=>new E('a',t),dojoKun:{speaker:()=>new E('button','🔊'),stop(){}},zoomableArt:x=>x,STANCE_ART:art,ART_REVIEW_TERMS:[],ART_REVIEW_FEEDBACK:feedback,KATA_DEMOS:new Proxy({},{get:()=>({url:'https://example.com'})}),stanceArt:()=>art.x,dojo:{startKata(){}},attempts,user:null,client:null,page:'kataLab',shuffle:x=>[...x],norm,uuid:(()=>{let x=0;return()=>String(++x)})(),storeKey:'attempts',safeRead:()=>[],clearTimeout(){},setTimeout(){return 1},changePage(){},confirm:()=>false});
+const context=vm.createContext({console,Intl,Date,Math,JSON,Set,Map,Promise,innerHeight:900,window:{scrollTo(){},addEventListener(){},speechSynthesis:synth,SpeechSynthesisUtterance:Utterance,AudioContext:FakeTone},SpeechSynthesisUtterance:Utterance,document:{createElementNS:(_,tag)=>new E(tag),addEventListener(){}},localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},el:(tag,text,cls)=>new E(tag,text,cls),$:(id)=>ui,Option:class extends E{constructor(t,v){super('option',t);this.value=String(v)}},referenceLink:t=>new E('a',t),dojoKun:{speaker:()=>new E('button','🔊'),stop(){}},zoomableArt:x=>x,STANCE_ART:art,ART_REVIEW_TERMS:[],ART_REVIEW_FEEDBACK:feedback,KATA_DEMOS:new Proxy({},{get:()=>({url:'https://example.com'})}),stanceArt:()=>art.x,dojo:{startKata(){}},attempts,user:null,client:null,page:'kataLab',shuffle:x=>[...x],norm,uuid:(()=>{let x=0;return()=>String(++x)})(),storeKey:'attempts',safeRead:()=>[],clearTimeout:cancel,setTimeout:schedule,changePage(){},confirm:()=>false});
 vm.runInContext(fs.readFileSync(path.join(root,'kata/pinan-v55.js'),'utf8'),context);
 const lab=m[0].replace('return {enter,session,refresh,stats,refreshInfo:load,openForm,','return {selectForm,learn,home,run,progress,quizStart,audio,getSteps:()=>steps,short,named,da,stance,turnText,partNames,enter,session,refresh,stats,refreshInfo:load,openForm,');
 vm.runInContext(lab,context);
@@ -70,3 +92,35 @@ assert(ui.textContent.includes('19 af 20'));assert(ui.textContent.includes('Kiai
 // An extra kiai on step 1 must be specifically rejected.
 api.run('next',1);button(api.short(ni[0])).click();button('Med kiai').click();assert(ui.textContent.includes('Du tilføjede et ekstra kiai'));assert(ui.textContent.includes('Korrekt svar'));
 console.log('PASS: missing final kiai, extra kiai, and accurate last-step review.');
+
+// Test the actual audio controls, real callback ordering and cancellation.
+function userClick(t){gesture=true;try{button(t).click()}finally{gesture=false}}
+function setting(label,value){const labelNode=ui.querySelectorAll('label').find(n=>n.textContent.startsWith(label));const select=labelNode?.querySelector('select');assert(select,'missing '+label);select.value=String(value);select.onchange()}
+function audioSetup({sound=1,available=[voices.ja,voices.da],failure=null,moves=2,repeats=1}={}){
+ api.selectForm(4);api.audio();tasks.clear();spoken=[];unlocked=false;voiceSet=available;speechFailure=failure;
+ setting('Lyd',sound);setting('Til',moves-1);setting('Pause efter hvert trin',0);setting('Gentagelser',repeats-1);
+}
+audioSetup({sound:0,repeats:2});
+userClick('Start');
+assert.equal(spoken.length,1);assert.equal(spoken[0].text,'さん、に、いち');assert.equal(spoken[0].userGesture,true);
+advance(2999);assert.equal(spoken.length,1);advance(1);assert.equal(spoken.length,2);
+assert.equal(spoken[1].lang,'ja-JP');assert.equal(spoken[1].userGesture,false);
+advance(10000);assert.equal(spoken.filter(x=>x.lang==='ja-JP').length,5);assert.equal(spoken.filter(x=>x.lang==='da-DK').length,4);assert(ui.textContent.includes('Færdig · 2 runde(r).'));
+console.log('PASS: speech unlock in Start gesture, full countdown, mixed audio, range and repeat.');
+audioSetup({sound:0,available:[voices.ja]});
+userClick('Start');advance(10000);
+assert(ui.textContent.includes('Dansk oplæsning var ikke tilgængelig; japansk blev afspillet.'));assert.equal(spoken.length,3);
+audioSetup({sound:0,failure:'da-DK'});userClick('Start');advance(10000);
+assert(ui.textContent.includes('Færdig'));assert.equal(spoken.filter(x=>x.lang==='da-DK').length,1);assert.equal(spoken.filter(x=>x.lang==='ja-JP').length,3);
+console.log('PASS: missing or failing Danish voice does not stop Japanese training.');
+audioSetup({sound:2});userClick('Start');advance(3001);
+assert.equal(spoken[1].text,'いち');userClick('Pause');const length=spoken.length;advance(20000);assert.equal(spoken.length,length);
+userClick('Fortsæt');assert.equal(spoken.at(-1).text,'いち');assert.equal(spoken.at(-1).userGesture,true);
+advance(1500);userClick('Stop');const stopLength=spoken.length;advance(20000);assert.equal(spoken.length,stopLength);assert(ui.textContent.includes('Stoppet'));
+console.log('PASS: numbers, pause/resume, stop and no stale utterances.');
+audioSetup({sound:1,available:[voices.da]});userClick('Start');
+assert(ui.textContent.includes('Kunne ikke afspille japansk'));userClick('Start med kort signal');advance(12000);
+assert(ui.textContent.includes('Færdig'));assert.equal(spoken.length,0);
+audioSetup({sound:1,failure:'ja-JP'});userClick('Start');advance(2);assert(ui.textContent.includes('Kunne ikke afspille japansk'));advance(5000);assert.equal(spoken.length,1);
+audioSetup({sound:1});userClick('Start');api.home();advance(20000);assert.equal(spoken.length,1);
+console.log('PASS: Japanese error, signal fallback, and leaving during countdown.');

@@ -7,7 +7,7 @@
 <link rel="apple-touch-icon" type="image/png" sizes="167x167" href="./icon-167.png">
 <link rel="apple-touch-icon" type="image/png" sizes="152x152" href="./icon-152.png">
 <link rel="icon" type="image/png" sizes="48x48" href="./icon-48.png">
-<title>Karate Mastery</title><meta name="application-version" content="55">
+<title>Karate Mastery</title><meta name="application-version" content="56">
 <style>
 :root{color-scheme:light;--bg:#f4f3ef;--surface:#fff;--ink:#202123;--sub:#666966;--line:#e4e3de;--red:#b83832;--green:#24744d;--dark:#202323}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.5}button,input,select{border-radius:8px}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ca7169;outline-offset:3px}button{border:0}.wrap{max-width:1120px;margin:auto;padding:0 24px}header{background:#1b1e1e;color:white;border-bottom:4px solid var(--red)}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 0}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:-.4px;font-size:19px}.mark{width:37px;height:37px;display:grid;place-items:center;background:var(--red);font-family:serif;font-size:21px;border-radius:4px;line-height:1}.brand small{display:block;color:#a7aaa7;font-size:10px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase}.top-actions{display:flex;align-items:center;gap:9px}.top .secondary{color:white;background:#323737;border:1px solid #515554;padding:8px 13px}.nav{display:flex;gap:26px;overflow:auto}.nav button{background:transparent;color:#aaaead;padding:11px 1px 13px;border-radius:0;font-size:14px;white-space:nowrap;border-bottom:3px solid transparent}.nav .active{color:white;border-color:#e96e64;font-weight:700}
@@ -775,7 +775,7 @@ input:disabled,textarea:disabled,select:disabled,.option:disabled{opacity:1;-web
  </dialog>
 </section>
 <section id="auth" hidden><div class="panel authbox"><h2>Din træningsprofil</h2><p class="muted">Log ind eller opret en konto med din e-mailadresse og adgangskode for at gemme og se dine resultater på flere enheder.</p><div id="authInfo"></div><form id="authForm"><div class="field"><label for="email">E-mail</label><input id="email" type="email" autocomplete="email" required></div><div class="field"><label for="password">Adgangskode</label><input id="password" type="password" autocomplete="current-password" required minlength="6"></div><label class="visual-filter"><input type="checkbox" id="joinDuels">Redigér spillernavn og synlighed efter login eller oprettelse</label><p class="muted">Nye spillere får et tilfældigt navn på spillerlisten. Du kan ændre navnet eller skjule din profil under Udfordringer. Andre spillere ser aldrig din e-mail.</p><button class="primary full" id="login" type="submit">Log ind</button><button class="secondary full section-gap" id="register" type="button">Opret konto</button></form><p id="authMessage" role="status" aria-live="polite"></p><button type="button" class="secondary full" id="profileDuels" hidden>Mit spillernavn og udfordringer</button><button id="logout" class="secondary full section-gap" hidden>Log ud</button><button id="guest" class="secondary full section-gap">Tilbage til træning</button></div></section>
-<div class="footer">Karate Mastery · v55 · Terminologi: DKU 2010. Uafhængigt træningsværktøj.</div>
+<div class="footer">Karate Mastery · v56 · Terminologi: DKU 2010. Uafhængigt træningsværktøj.</div>
 </main>
 <dialog id="quizFeedbackDialog" aria-labelledby="quizFeedbackTitle"><h2 id="quizFeedbackTitle"></h2><p id="quizFeedbackPrompt" class="review-note" hidden></p><p id="quizFeedbackGuest" class="muted" hidden></p><button id="quizFeedbackGuestLogin" class="secondary full" type="button" hidden>Log ind</button><form id="quizFeedbackForm"><div class="field"><label for="quizFeedbackKind">Type</label><select id="quizFeedbackKind"><option value="error">Fejl i spørgsmål eller svar</option><option value="missing">Manglende indhold</option><option value="translation">Oversættelse eller forklaring</option><option value="improvement">Forslag til forbedring</option><option value="other">Andet</option></select></div><div class="field"><label for="quizFeedbackComment">Beskriv dit forslag</label><textarea id="quizFeedbackComment" maxlength="2000" rows="4" required placeholder="Hvad skal ændres eller tilføjes?"></textarea></div><button id="quizFeedbackSend" class="primary full" type="submit">Indsend forslag</button></form><p id="quizFeedbackMessage" role="status" aria-live="polite"></p><button id="quizFeedbackClose" class="secondary full section-gap" type="button">Luk</button></dialog>
 <dialog id="artZoom" aria-labelledby="artZoomTitle">
@@ -3014,7 +3014,7 @@ const kataLab=(()=>{
  const fieldKey=(id=form)=> 'km.kata.46.'+(user?.id||'guest')+(id?'.kata'+id:'');
  function read(key,d,id=form){try{return JSON.parse(localStorage.getItem(fieldKey(id)+key)??'null')??d}catch{return d}}
  function store(key,obj,id=form){try{localStorage.setItem(fieldKey(id)+key,JSON.stringify(obj));return true}catch{return false}}
- let view='',pos=0,steps=base,club=[],useClub=false,publicInfo=null,duel=false,serial=0,audioID=0,wait=0,timeout=0,tone,playing=false,topic=0;
+ let view='',pos=0,steps=base,club=[],useClub=false,publicInfo=null,duel=false,serial=0,audioID=0,wait=0,timeout=0,tone,utterance=null,playing=false,topic=0;
  const opt={lo:0,hi:19,repeat:1,speed:3,sound:0};
  function setSteps(){
   let dir=0;
@@ -3027,7 +3027,8 @@ const kataLab=(()=>{
  }
  function stop(){
   ++audioID;clearTimeout(wait);clearTimeout(timeout);playing=false;
-  if(speech)try{speech.cancel()}catch{}
+  const previous=utterance;utterance=null;
+  if(previous&&speech)try{speech.cancel()}catch{}
  }
  function selectForm(id){
   stop();++serial;form=id;title=forms[id];cat=category(id);base=sequence(id);
@@ -3164,6 +3165,8 @@ const kataLab=(()=>{
   if(publicInfo?.admin&&(pinan()?pinanReady:!form||expanded))root.append(editor());
   if(user&&!publicInfo)root.append(txt('Klubbens trin og ugens liste kræver forbindelse og SQL til v46.'));
  }
+ // The first Japanese utterance must be submitted synchronously from Start on iOS.
+ // Keep it alive until the browser delivers its completion or error event.
  function speak(parts,after,fail){
   const id=audioID;
   function one(){
@@ -3171,18 +3174,26 @@ const kataLab=(()=>{
    if(!parts.length){after();return}
    const [str,lang]=parts.shift();
    if(!speech||!window.SpeechSynthesisUtterance)return fail(lang);
-   const voices=speech.getVoices(),matching=voices.filter(v=>v.lang.toLowerCase().startsWith(lang.slice(0,2)));
+   const voices=speech.getVoices(),matching=voices.filter(v=>lang==='ja-JP'?/^ja([-_]|$)/i.test(v.lang):/^da([-_]|$)/i.test(v.lang));
    if(voices.length&&!matching.length)return fail(lang);
    const u=new SpeechSynthesisUtterance(str);u.lang=lang;u.rate=.94;
    if(matching.length)u.voice=matching.find(v=>v.localService)||matching[0];
-   u.onend=()=>{if(id===audioID){clearTimeout(timeout);one()}};
-   u.onerror=()=>{if(id===audioID)fail(lang)};
-   timeout=setTimeout(()=>{if(id===audioID)fail(lang)},16000);
-   try{speech.speak(u)}catch{fail(lang)}
+   utterance=u;
+   function settle(ok,cancel=false){
+    if(id!==audioID||utterance!==u)return;
+    clearTimeout(timeout);utterance=null;
+    if(cancel)try{speech.cancel()}catch{}
+    if(ok)one();else fail(lang)
+   }
+   u.onstart=()=>{if(id===audioID&&utterance===u){clearTimeout(timeout);timeout=setTimeout(()=>settle(false,true),30000)}};
+   u.onend=()=>settle(true);
+   u.onerror=()=>settle(false);
+   timeout=setTimeout(()=>settle(false,true),15000);
+   try{speech.speak(u)}catch{settle(false,true)}
   }
   one()
  }
- const soundErr=lang=>'Kunne ikke afspille '+(lang==='ja-JP'?'japansk':'dansk')+'. Kontrollér enhedens stemmer eller vælg signaltonen.';
+ const soundErr=lang=>'Kunne ikke afspille '+(lang==='ja-JP'?'japansk':'dansk')+'. Prøv igen eller vælg kort signal.';
  function listen(s){
   const status=el('small','','ktText');status.setAttribute('role','status');
   const b=btn('','', 'kmSpeaker');b.setAttribute('aria-label','Hør '+named(s));
@@ -3212,18 +3223,22 @@ const kataLab=(()=>{
    cfg.replaceChildren(h('Træn med lyd'),select('Lyd',['Japansk og dansk','Japansk','Japanske tal','Kort signal'],opt.sound,x=>opt.sound=x),
     row(select('Fra',range,opt.lo,x=>{opt.lo=x;opt.hi=Math.max(x,opt.hi);render()}),select('Til',range,opt.hi,x=>{opt.hi=x;opt.lo=Math.min(x,opt.lo);render()})),
     row(select('Pause efter hvert trin',[1,2,3,4,5,6,7,8].map(x=>x+' sek.'),opt.speed-1,x=>opt.speed=x+1),select('Gentagelser',['1','2','3','4','5'],opt.repeat-1,x=>opt.repeat=x+1)),
-    txt('Tal følger trinnummeret. Hav lyd på og skærmen tændt. Der er tre sekunder til første trin.'))
+    txt('Tal følger trinnummeret. Hav lyd på og skærmen tændt. Start giver en japansk nedtælling før første trin (undtagen kort signal).'))
   };
-  let at=opt.lo,rep=1;
-  function paused(msg){
+  let at=opt.lo,rep=1,danishFailed=false;
+  function start(sound=opt.sound){
+   opt.sound=sound;at=opt.lo;rep=1;danishFailed=false;render();begin(true)
+  }
+  function paused(msg,offerSignal=false){
    stop();cfg.querySelectorAll('select').forEach(x=>x.disabled=false);report.textContent=msg;
-   actions.replaceChildren(go('Start',()=>{at=opt.lo;rep=1;begin(true)}))
+   actions.replaceChildren(go('Start',()=>start()));
+   if(offerSignal)actions.append(btn('Start med kort signal',()=>start(3)))
   }
   function delay(fn,ms){const id=audioID;wait=setTimeout(()=>{if(id===audioID)fn()},ms)}
   function show(){
    const s=steps[at];box.replaceChildren(tag('Trin '+s.n+' / '+(opt.hi+1)+' · Runde '+rep+' / '+opt.repeat),h(named(s)),txt(turnText[s.t]+' · '+da(s)+' · '+stance(s)),map(at+1,true));
    const finish=()=>delay(()=>{
-    if(++at>opt.hi){if(++rep>opt.repeat){paused('Færdig · '+opt.repeat+' runde(r).');return}at=opt.lo}
+    if(++at>opt.hi){if(++rep>opt.repeat){paused('Færdig · '+opt.repeat+' runde(r).'+(danishFailed?' Dansk oplæsning var ikke tilgængelig; japansk blev afspillet.':''));return}at=opt.lo}
     show()
    },1000*opt.speed);
    const num=['','いち','に','さん','し','ご','ろく','しち','はち','きゅう','じゅう'];
@@ -3232,8 +3247,11 @@ const kataLab=(()=>{
     try{const o=tone.createOscillator(),g=tone.createGain();o.frequency.value=720;g.gain.value=.09;g.gain.exponentialRampToValueAtTime(.0001,tone.currentTime+.19);o.connect(g);g.connect(tone.destination);o.start();o.stop(tone.currentTime+.2);finish()}catch{paused('Signaltonen kan ikke afspilles.')}return
    }
    const words=[[opt.sound===2?count:kana(s),'ja-JP']];
-   if(!opt.sound)words.push([(s.t?turnText[s.t].replace('°',' grader'):'Gå frem')+'. '+da(s),'da-DK']);
-   speak(words,finish,lang=>paused(soundErr(lang)))
+   if(!opt.sound&&!danishFailed)words.push([(s.t?turnText[s.t].replace('°',' grader'):'Gå frem')+'. '+da(s),'da-DK']);
+   speak(words,finish,lang=>{
+    if(lang==='da-DK'){danishFailed=true;report.textContent='Afspiller japansk · Dansk oplæsning var ikke tilgængelig.';finish()}
+    else paused(soundErr(lang),true)
+   })
   }
   function begin(countdown){
    stop();dojoKun.stop();playing=true;
@@ -3241,7 +3259,13 @@ const kataLab=(()=>{
    cfg.querySelectorAll('select').forEach(x=>x.disabled=true);
    const pause=()=>{stop();report.textContent='Pause';actions.replaceChildren(go('Fortsæt',()=>begin(false)),btn('Stop',()=>paused('Stoppet')))};
    actions.replaceChildren(go('Pause',pause),btn('Stop',()=>paused('Stoppet')));
-   const tick=n=>{report.textContent=n?'Klar om '+n+' …':'Afspiller';if(n)delay(()=>tick(n-1),1000);else show()};tick(countdown?3:0)
+   if(!countdown){report.textContent='Afspiller';show();return}
+   let timeReady=false,voiceReady=opt.sound===3,started=false;
+   const ready=()=>{if(timeReady&&voiceReady&&!started){started=true;report.textContent='Afspiller';show()}};
+   const tick=n=>{report.textContent=n?'Klar om '+n+' …':'Klar …';if(n)delay(()=>tick(n-1),1000);else{timeReady=true;ready()}};
+   tick(3);
+   // Unlike a delayed first speak(), this runs in the Start button's own click event.
+   if(!voiceReady)speak([['さん、に、いち','ja-JP']],()=>{voiceReady=true;ready()},lang=>paused(soundErr(lang),true))
   }
   render();box.append(map(at,true));paused('');open('audio',top('Hjemmetræning'),D('ktPair',panel(cfg,actions,report),box))
  }
