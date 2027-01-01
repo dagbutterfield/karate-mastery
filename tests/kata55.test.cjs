@@ -44,11 +44,13 @@ class FakeTone{
  createOscillator(){return{frequency:{value:0},connect(){},start(){},stop(){}}}
  createGain(){return{gain:{value:0,exponentialRampToValueAtTime(){}},connect(){}}}
 }
+const documentEvents=new Map(),windowEvents=new Map(),wakeNavigator={};
+const doc={visibilityState:'visible',get hidden(){return this.visibilityState==='hidden'},createElementNS:(_,tag)=>new E(tag),addEventListener:(type,fn)=>documentEvents.set(type,fn)};
 const ui=new E('div'),storage=new Map(),attempts=[];
 const art=new Proxy({},{get:(_,key)=>({technique:'data:image/png;base64,AA==',techniqueAlt:String(key)})});
 const feedback=new Proxy({},{get:()=>({status:'ok'})});
 const norm=s=>String(s).normalize('NFD').toLowerCase().replace(/[^a-z0-9]/g,'');
-const context=vm.createContext({console,Intl,Date,Math,JSON,Set,Map,Promise,innerHeight:900,window:{scrollTo(){},addEventListener(){},speechSynthesis:synth,SpeechSynthesisUtterance:Utterance,AudioContext:FakeTone},SpeechSynthesisUtterance:Utterance,document:{createElementNS:(_,tag)=>new E(tag),addEventListener(){}},localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},el:(tag,text,cls)=>new E(tag,text,cls),$:(id)=>ui,Option:class extends E{constructor(t,v){super('option',t);this.value=String(v)}},referenceLink:t=>new E('a',t),dojoKun:{speaker:()=>new E('button','🔊'),stop(){}},zoomableArt:x=>x,STANCE_ART:art,ART_REVIEW_TERMS:[],ART_REVIEW_FEEDBACK:feedback,KATA_DEMOS:new Proxy({},{get:()=>({url:'https://example.com'})}),stanceArt:()=>art.x,dojo:{startKata(){}},attempts,user:null,client:null,page:'kataLab',shuffle:x=>[...x],norm,uuid:(()=>{let x=0;return()=>String(++x)})(),storeKey:'attempts',safeRead:()=>[],clearTimeout:cancel,setTimeout:schedule,changePage(){},confirm:()=>false});
+const context=vm.createContext({console,Intl,Date,Math,JSON,Set,Map,Promise,innerHeight:900,window:{scrollTo(){},addEventListener:(type,fn)=>windowEvents.set(type,fn),speechSynthesis:synth,SpeechSynthesisUtterance:Utterance,AudioContext:FakeTone},SpeechSynthesisUtterance:Utterance,document:doc,navigator:wakeNavigator,localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},el:(tag,text,cls)=>new E(tag,text,cls),$:(id)=>ui,Option:class extends E{constructor(t,v){super('option',t);this.value=String(v)}},referenceLink:t=>new E('a',t),dojoKun:{speaker:()=>new E('button','🔊'),stop(){}},zoomableArt:x=>x,STANCE_ART:art,ART_REVIEW_TERMS:[],ART_REVIEW_FEEDBACK:feedback,KATA_DEMOS:new Proxy({},{get:()=>({url:'https://example.com'})}),stanceArt:()=>art.x,dojo:{startKata(){}},attempts,user:null,client:null,page:'kataLab',shuffle:x=>[...x],norm,uuid:(()=>{let x=0;return()=>String(++x)})(),storeKey:'attempts',safeRead:()=>[],clearTimeout:cancel,setTimeout:schedule,changePage(){},confirm:()=>false});
 vm.runInContext(fs.readFileSync(path.join(root,'kata/pinan-v55.js'),'utf8'),context);
 const lab=m[0].replace('return {enter,session,refresh,stats,refreshInfo:load,openForm,','return {selectForm,learn,home,run,progress,quizStart,audio,getSteps:()=>steps,short,named,da,stance,turnText,partNames,enter,session,refresh,stats,refreshInfo:load,openForm,');
 vm.runInContext(lab,context);
@@ -124,3 +126,42 @@ assert(ui.textContent.includes('Færdig'));assert.equal(spoken.length,0);
 audioSetup({sound:1,failure:'ja-JP'});userClick('Start');advance(2);assert(ui.textContent.includes('Kunne ikke afspille japansk'));advance(5000);assert.equal(spoken.length,1);
 audioSetup({sound:1});userClick('Start');api.home();advance(20000);assert.equal(spoken.length,1);
 console.log('PASS: Japanese error, signal fallback, and leaving during countdown.');
+
+// Screen Wake Lock: test grant, release, visibility and races using actual session buttons.
+(async()=>{
+ const locks=[];let requests=0,deferred=null,mode='grant';
+ class Lock{
+  constructor(){this.released=false;this.listeners=[];locks.push(this)}
+  addEventListener(type,fn){assert.equal(type,'release');this.listeners.push(fn)}
+  release(){if(!this.released){this.released=true;this.listeners.forEach(fn=>fn())}return Promise.resolve()}
+ }
+ wakeNavigator.wakeLock={request(type){
+  assert.equal(type,'screen');requests++;
+  if(mode==='deny')return Promise.reject(new Error('NotAllowedError'));
+  if(mode==='defer')return new Promise(resolve=>{deferred=()=>resolve(new Lock())});
+  return Promise.resolve(new Lock())
+ }};
+ const flush=()=>new Promise(resolve=>setImmediate(resolve));
+ const active=()=>locks.filter(x=>!x.released);
+ audioSetup({sound:3});assert.equal(requests,0);
+ userClick('Start');await flush();assert.equal(active().length,1);assert(ui.textContent.includes('Skærmen holdes vågen under træning.'));
+ userClick('Pause');assert.equal(active().length,0);assert(!ui.textContent.includes('Skærmen holdes vågen under træning.'));
+ userClick('Fortsæt');await flush();assert.equal(active().length,1);
+ userClick('Stop');assert.equal(active().length,0);
+ console.log('PASS: wake lock only during active playback, Pause/Fortsæt/Stop.');
+ audioSetup({sound:3});userClick('Start');await flush();advance(10000);assert(ui.textContent.includes('Færdig'));assert.equal(active().length,0);
+ audioSetup({sound:3});userClick('Start');await flush();api.home();assert.equal(active().length,0);
+ console.log('PASS: wake lock released on completed training and leaving the page.');
+ audioSetup({sound:3});mode='defer';userClick('Start');assert(deferred);userClick('Stop');deferred();await flush();assert.equal(active().length,0);assert(!ui.textContent.includes('Skærmen holdes vågen under træning.'));
+ // Late grant in a previous session never affects the next running session.
+ audioSetup({sound:3});userClick('Start');const previousGrant=deferred;userClick('Pause');
+ mode='grant';userClick('Fortsæt');await flush();assert.equal(active().length,1);previousGrant();await flush();assert.equal(active().length,1);
+ // Preserve the existing privacy/battery behavior: leaving the foreground stops audio.
+ doc.visibilityState='hidden';documentEvents.get('visibilitychange')();await flush();assert.equal(active().length,0);assert(ui.textContent.includes('Afspilning stoppet, da siden blev skjult.'));
+ doc.visibilityState='visible';userClick('Start');await flush();assert.equal(active().length,1);assert(ui.textContent.includes('Skærmen holdes vågen under træning.'));
+ windowEvents.get('pagehide')();assert.equal(active().length,0);api.home();
+ console.log('PASS: stale wake requests, background stop, restart on return and pagehide.');
+ audioSetup({sound:3});mode='deny';userClick('Start');await flush();assert(ui.textContent.includes('Kunne ikke holde skærmen vågen.'));advance(10000);assert(ui.textContent.includes('Færdig'));assert.equal(active().length,0);
+ delete wakeNavigator.wakeLock;audioSetup({sound:3});userClick('Start');assert(ui.textContent.includes('browseren understøtter ikke at holde skærmen vågen.'));advance(10000);assert(ui.textContent.includes('Færdig'));
+ console.log('PASS: denied or unsupported Wake Lock never blocks audio training.');
+})().catch(err=>{console.error(err);process.exitCode=1});

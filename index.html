@@ -7,7 +7,7 @@
 <link rel="apple-touch-icon" type="image/png" sizes="167x167" href="./icon-167.png">
 <link rel="apple-touch-icon" type="image/png" sizes="152x152" href="./icon-152.png">
 <link rel="icon" type="image/png" sizes="48x48" href="./icon-48.png">
-<title>Karate Mastery</title><meta name="application-version" content="56">
+<title>Karate Mastery</title><meta name="application-version" content="57">
 <style>
 :root{color-scheme:light;--bg:#f4f3ef;--surface:#fff;--ink:#202123;--sub:#666966;--line:#e4e3de;--red:#b83832;--green:#24744d;--dark:#202323}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.5}button,input,select{border-radius:8px}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ca7169;outline-offset:3px}button{border:0}.wrap{max-width:1120px;margin:auto;padding:0 24px}header{background:#1b1e1e;color:white;border-bottom:4px solid var(--red)}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 0}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:-.4px;font-size:19px}.mark{width:37px;height:37px;display:grid;place-items:center;background:var(--red);font-family:serif;font-size:21px;border-radius:4px;line-height:1}.brand small{display:block;color:#a7aaa7;font-size:10px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase}.top-actions{display:flex;align-items:center;gap:9px}.top .secondary{color:white;background:#323737;border:1px solid #515554;padding:8px 13px}.nav{display:flex;gap:26px;overflow:auto}.nav button{background:transparent;color:#aaaead;padding:11px 1px 13px;border-radius:0;font-size:14px;white-space:nowrap;border-bottom:3px solid transparent}.nav .active{color:white;border-color:#e96e64;font-weight:700}
@@ -775,7 +775,7 @@ input:disabled,textarea:disabled,select:disabled,.option:disabled{opacity:1;-web
  </dialog>
 </section>
 <section id="auth" hidden><div class="panel authbox"><h2>Din træningsprofil</h2><p class="muted">Log ind eller opret en konto med din e-mailadresse og adgangskode for at gemme og se dine resultater på flere enheder.</p><div id="authInfo"></div><form id="authForm"><div class="field"><label for="email">E-mail</label><input id="email" type="email" autocomplete="email" required></div><div class="field"><label for="password">Adgangskode</label><input id="password" type="password" autocomplete="current-password" required minlength="6"></div><label class="visual-filter"><input type="checkbox" id="joinDuels">Redigér spillernavn og synlighed efter login eller oprettelse</label><p class="muted">Nye spillere får et tilfældigt navn på spillerlisten. Du kan ændre navnet eller skjule din profil under Udfordringer. Andre spillere ser aldrig din e-mail.</p><button class="primary full" id="login" type="submit">Log ind</button><button class="secondary full section-gap" id="register" type="button">Opret konto</button></form><p id="authMessage" role="status" aria-live="polite"></p><button type="button" class="secondary full" id="profileDuels" hidden>Mit spillernavn og udfordringer</button><button id="logout" class="secondary full section-gap" hidden>Log ud</button><button id="guest" class="secondary full section-gap">Tilbage til træning</button></div></section>
-<div class="footer">Karate Mastery · v56 · Terminologi: DKU 2010. Uafhængigt træningsværktøj.</div>
+<div class="footer">Karate Mastery · v57 · Terminologi: DKU 2010. Uafhængigt træningsværktøj.</div>
 </main>
 <dialog id="quizFeedbackDialog" aria-labelledby="quizFeedbackTitle"><h2 id="quizFeedbackTitle"></h2><p id="quizFeedbackPrompt" class="review-note" hidden></p><p id="quizFeedbackGuest" class="muted" hidden></p><button id="quizFeedbackGuestLogin" class="secondary full" type="button" hidden>Log ind</button><form id="quizFeedbackForm"><div class="field"><label for="quizFeedbackKind">Type</label><select id="quizFeedbackKind"><option value="error">Fejl i spørgsmål eller svar</option><option value="missing">Manglende indhold</option><option value="translation">Oversættelse eller forklaring</option><option value="improvement">Forslag til forbedring</option><option value="other">Andet</option></select></div><div class="field"><label for="quizFeedbackComment">Beskriv dit forslag</label><textarea id="quizFeedbackComment" maxlength="2000" rows="4" required placeholder="Hvad skal ændres eller tilføjes?"></textarea></div><button id="quizFeedbackSend" class="primary full" type="submit">Indsend forslag</button></form><p id="quizFeedbackMessage" role="status" aria-live="polite"></p><button id="quizFeedbackClose" class="secondary full section-gap" type="button">Luk</button></dialog>
 <dialog id="artZoom" aria-labelledby="artZoomTitle">
@@ -3015,6 +3015,7 @@ const kataLab=(()=>{
  function read(key,d,id=form){try{return JSON.parse(localStorage.getItem(fieldKey(id)+key)??'null')??d}catch{return d}}
  function store(key,obj,id=form){try{localStorage.setItem(fieldKey(id)+key,JSON.stringify(obj));return true}catch{return false}}
  let view='',pos=0,steps=base,club=[],useClub=false,publicInfo=null,duel=false,serial=0,audioID=0,wait=0,timeout=0,tone,utterance=null,playing=false,topic=0;
+ let screenLock=null,wakePending=null,wakeStatus=null;
  const opt={lo:0,hi:19,repeat:1,speed:3,sound:0};
  function setSteps(){
   let dir=0;
@@ -3025,8 +3026,38 @@ const kataLab=(()=>{
    return {...v,dir}
   })
  }
+ // Wake lock is only requested while a visible, running audio session needs it.
+ // A stale request must never keep the screen awake after Pause/Stop/navigation.
+ function screenMessage(message){if(wakeStatus)wakeStatus.textContent=message}
+ function releaseScreenLock(){
+  const lock=screenLock;screenLock=null;
+  if(lock&&!lock.released)try{Promise.resolve(lock.release()).catch(()=>{})}catch{}
+  screenMessage('')
+ }
+ async function keepScreenAwake(){
+  if(!playing||document.visibilityState==='hidden'||(screenLock&&!screenLock.released))return;
+  const id=audioID;if(wakePending===id)return;
+  if(!navigator.wakeLock?.request){screenMessage('Skærmen kan stadig slukke: browseren understøtter ikke at holde skærmen vågen.');return}
+  wakePending=id;screenMessage('Forsøger at holde skærmen vågen …');
+  try{
+   const lock=await navigator.wakeLock.request('screen');
+   if(id!==audioID||!playing||document.visibilityState==='hidden'){
+    if(!lock.released)await lock.release();return
+   }
+   if(lock.released){screenMessage('Skærmen kan stadig slukke. Tryk Pause og Fortsæt for at prøve igen.');return}
+   screenLock=lock;screenMessage('Skærmen holdes vågen under træning.');
+   lock.addEventListener('release',()=>{
+    if(screenLock!==lock)return;
+    screenLock=null;
+    if(playing&&id===audioID)screenMessage(document.visibilityState==='hidden'?'Skærmlåsen er frigivet, fordi siden er skjult.':'Enheden har frigivet skærmlåsen. Tryk Pause og Fortsæt for at prøve igen.')
+   })
+  }catch{
+   if(id===audioID&&playing&&document.visibilityState!=='hidden')screenMessage('Kunne ikke holde skærmen vågen. Din enhed kan have begrænset funktionen. Prøv Pause og Fortsæt.')
+  }finally{if(wakePending===id)wakePending=null}
+ }
  function stop(){
   ++audioID;clearTimeout(wait);clearTimeout(timeout);playing=false;
+  releaseScreenLock();
   const previous=utterance;utterance=null;
   if(previous&&speech)try{speech.cancel()}catch{}
  }
@@ -3218,12 +3249,13 @@ const kataLab=(()=>{
  function audio(){
   const cfg=panel(),report=txt(''),box=panel(),actions=row();
   report.setAttribute('role','status');
+  wakeStatus=txt('');wakeStatus.setAttribute('role','status');
   const render=()=>{
    const range=steps.map(s=>'Trin '+s.n);
    cfg.replaceChildren(h('Træn med lyd'),select('Lyd',['Japansk og dansk','Japansk','Japanske tal','Kort signal'],opt.sound,x=>opt.sound=x),
     row(select('Fra',range,opt.lo,x=>{opt.lo=x;opt.hi=Math.max(x,opt.hi);render()}),select('Til',range,opt.hi,x=>{opt.hi=x;opt.lo=Math.min(x,opt.lo);render()})),
     row(select('Pause efter hvert trin',[1,2,3,4,5,6,7,8].map(x=>x+' sek.'),opt.speed-1,x=>opt.speed=x+1),select('Gentagelser',['1','2','3','4','5'],opt.repeat-1,x=>opt.repeat=x+1)),
-    txt('Tal følger trinnummeret. Hav lyd på og skærmen tændt. Start giver en japansk nedtælling før første trin (undtagen kort signal).'))
+    txt('Tal følger trinnummeret. Skærmen holdes så vidt muligt vågen under træning. Start giver en japansk nedtælling før første trin (undtagen kort signal).'))
   };
   let at=opt.lo,rep=1,danishFailed=false;
   function start(sound=opt.sound){
@@ -3259,15 +3291,16 @@ const kataLab=(()=>{
    cfg.querySelectorAll('select').forEach(x=>x.disabled=true);
    const pause=()=>{stop();report.textContent='Pause';actions.replaceChildren(go('Fortsæt',()=>begin(false)),btn('Stop',()=>paused('Stoppet')))};
    actions.replaceChildren(go('Pause',pause),btn('Stop',()=>paused('Stoppet')));
-   if(!countdown){report.textContent='Afspiller';show();return}
+   if(!countdown){report.textContent='Afspiller';show();if(playing)keepScreenAwake();return}
    let timeReady=false,voiceReady=opt.sound===3,started=false;
    const ready=()=>{if(timeReady&&voiceReady&&!started){started=true;report.textContent='Afspiller';show()}};
    const tick=n=>{report.textContent=n?'Klar om '+n+' …':'Klar …';if(n)delay(()=>tick(n-1),1000);else{timeReady=true;ready()}};
    tick(3);
    // Unlike a delayed first speak(), this runs in the Start button's own click event.
-   if(!voiceReady)speak([['さん、に、いち','ja-JP']],()=>{voiceReady=true;ready()},lang=>paused(soundErr(lang),true))
+   if(!voiceReady)speak([['さん、に、いち','ja-JP']],()=>{voiceReady=true;ready()},lang=>paused(soundErr(lang),true));
+   if(playing)keepScreenAwake()
   }
-  render();box.append(map(at,true));paused('');open('audio',top('Hjemmetræning'),D('ktPair',panel(cfg,actions,report),box))
+  render();box.append(map(at,true));paused('');open('audio',top('Hjemmetræning'),D('ktPair',panel(cfg,actions,report,wakeStatus),box))
  }
  function quizStart(mode){
   const length=['route','test','next'].includes(mode)?20:mode==='build'?8:5;
